@@ -31,6 +31,8 @@ npx auditgpt test --demo
 npx auditgpt init
 ```
 
+`npx auditgpt` runs the published `auditgpt@1.1.1`. The battery changes described below are unreleased on `main` (version `1.2.0` in `package.json`), and so is a `--demo` fix: in 1.1.1, `--demo` reports its simulated run as 50 executed and passed tests, while `main` reports the score as not applicable because no tests run. To use `main`, clone the repository, then run `npm install`, `npm run build` and `node bin/auditgpt.js test --demo`.
+
 ---
 
 ## Test Battery Architecture (ASTI v1.1)
