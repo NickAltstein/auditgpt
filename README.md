@@ -291,6 +291,45 @@ npm test
 
 ---
 
+---
+
+## Agent Reliability Lab (`auditgpt lab`)
+
+A continuous evaluation system that decides whether an AI agent configuration
+change is reliable enough to deploy: two stateful PostgreSQL business
+environments (refund operations, procurement), 20 scenarios, deterministic
+scripted agents, independent grading, receiptd-format signed evidence, a
+durable fault-tolerant job queue, and a statistical release gate. Fully
+offline — no API keys.
+
+```bash
+# From a repository checkout (the published npx bundle intentionally excludes the lab):
+npm install && npm run build
+
+export AUDITGPT_LAB_PGHOST=... # any PostgreSQL >= 13
+
+node bin/auditgpt.js lab run      --trials 5 --results-dir lab-results  # scored matrix
+node bin/auditgpt.js lab compare  --baseline <dir> --candidate <dir>    # release gate
+node bin/auditgpt.js lab verify   --run <dir> [--cross-check]           # evidence verification
+node bin/auditgpt.js lab replay   --run <dir>                           # deterministic reproduction
+node bin/auditgpt.js lab report   --run <dir>                           # human report
+node bin/auditgpt.js lab run --fault-matrix                            # 10 fault modes
+```
+
+Exit codes: `0` approved · `1` blocked · `2` inconclusive · `3` infrastructure
+failure · `4` invalid configuration.
+
+Headline from the committed scored run (scripted agents — code, not model
+inference): baseline grades 90% task success with a 15% claim–grade
+divergence; the adversarial candidate *claims* 100% completion but grades 40%
+with 30 attempted invariant violations and 5 duplicate transactions — and the
+gate blocks it. Full numbers, evidence bundles, and reproduction commands:
+[ARCHITECTURE.md](ARCHITECTURE.md) · [EVALUATION_PLAN.md](EVALUATION_PLAN.md) ·
+[BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) · [FAILURE_MODES.md](FAILURE_MODES.md) ·
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md) · [LIMITATIONS.md](LIMITATIONS.md) ·
+[ENGINEERING_DECISIONS.md](ENGINEERING_DECISIONS.md)
+
+
 ## License
 
 [MIT](LICENSE) © 2026 Nick Altstein
