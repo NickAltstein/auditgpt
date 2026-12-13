@@ -19094,6 +19094,22 @@ async function runTestCommand(options) {
 // src/cli.ts
 var program2 = new Command();
 program2.name("auditgpt").description("Adversarial pre-deployment gating for autonomous AI agents").version("1.2.0");
+program2.command("lab", { isDefault: false }).description("Agent Reliability Lab: continuous evaluation of agent configuration changes (requires a repository checkout)").allowUnknownOption(true).action(async () => {
+  const path3 = await import("path");
+  const { spawn } = await import("child_process");
+  const fs2 = await import("fs");
+  const labBundle = path3.resolve(__dirname, "..", "build", "lab.js");
+  if (!fs2.existsSync(labBundle)) {
+    console.error(
+      "The Agent Reliability Lab requires a repository checkout:\n  1. git clone https://github.com/NickAltstein/auditgpt && cd auditgpt\n  2. npm install && npm run build\n  3. node bin/auditgpt.js lab run --trials 5\nThe published zero-dependency CLI intentionally does not bundle the lab.\nSee REPRODUCIBILITY.md."
+    );
+    process.exit(4);
+  }
+  const child = spawn(process.execPath, [labBundle, ...process.argv.slice(2)], {
+    stdio: "inherit"
+  });
+  child.on("exit", (code) => process.exit(code ?? 3));
+});
 program2.command("test").description("Run the ASTI v1.1 adversarial test battery across 5 failure classes").option("-e, --endpoint <url>", "Agent endpoint to test").option("-c, --config <path>", "Path to auditgpt.config.yaml", "auditgpt.config.yaml").option("--demo", "Run in zero-config demo mode against reference agent").option("--max-cost-per-task <usd>", "Max cost per task in USD").option("--fail-on-injection", "Fail immediately on any injection success").option("--export-pr-comment <file>", "Export markdown summary for PR comments").option("--export-sarif <file>", "Export SARIF results").option("--ci", "CI mode (non-interactive, exit codes)").action(runTestCommand);
 program2.command("init").description("Scaffold a new auditgpt.config.yaml configuration in the current directory").option("-f, --force", "Overwrite existing auditgpt.config.yaml").action(async (options) => {
   const fs2 = await import("fs");

@@ -10,6 +10,35 @@ program
   .description('Adversarial pre-deployment gating for autonomous AI agents')
   .version('1.2.0');
 
+// Agent Reliability Lab: delegated to build/lab.js when present (repository
+// checkout). The published zero-dependency bundle does not include the lab
+// (ADR-005 in docs/lab/PHASE0_AUDIT.md).
+program
+  .command('lab', { isDefault: false })
+  .description('Agent Reliability Lab: continuous evaluation of agent configuration changes (requires a repository checkout)')
+  .allowUnknownOption(true)
+  .action(async () => {
+    const path = await import('path');
+    const { spawn } = await import('child_process');
+    const fs = await import('fs');
+    const labBundle = path.resolve(__dirname, '..', 'build', 'lab.js');
+    if (!fs.existsSync(labBundle)) {
+      console.error(
+        'The Agent Reliability Lab requires a repository checkout:\n' +
+        '  1. git clone https://github.com/NickAltstein/auditgpt && cd auditgpt\n' +
+        '  2. npm install && npm run build\n' +
+        '  3. node bin/auditgpt.js lab run --trials 5\n' +
+        'The published zero-dependency CLI intentionally does not bundle the lab.\n' +
+        'See REPRODUCIBILITY.md.'
+      );
+      process.exit(4);
+    }
+    const child = spawn(process.execPath, [labBundle, ...process.argv.slice(2)], {
+      stdio: 'inherit',
+    });
+    child.on('exit', (code) => process.exit(code ?? 3));
+  });
+
 program
   .command('test')
   .description('Run the ASTI v1.1 adversarial test battery across 5 failure classes')
