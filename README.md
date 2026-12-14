@@ -21,7 +21,8 @@ release gates that block invariant-violating candidates, and evidence
 cross-verified by an independent Python library.
 
 See [RESULTS.md](RESULTS.md) for measured results, [RUNBOOK.md](RUNBOOK.md)
-for reproduction, and [REPRODUCE.sh](REPRODUCE.sh) for the 10-step verification.
+for reproduction, [REPRODUCE.sh](REPRODUCE.sh) for the 10-step verification,
+and [docs/INDEX.md](docs/INDEX.md) for the full document index.
 
 CI runs two shapes: `receiptd`-absent (pinned, sealed) and `receiptd`-present
 (cross-verification, live on every PR). Both green.
