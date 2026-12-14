@@ -71,3 +71,20 @@ This is the first round with a captured transport failure rather than a
 prose claim: git credential prompting is unavailable in the sandbox (no
 terminal, no credential helper, no token). Push, PR, CI runs, and
 attestation publication remain owner actions.
+
+## Addendum (round 5, first remote contact): transport facts revise this record
+
+On 2026-12-14 the GitHub plugin became available and the remote was read
+for the first time from this lineage. Findings that revise the record
+above:
+
+- The remote branch `feat/agent-reliability-lab` carries THREE commits
+  beyond the shared base (`6cc512a`, `ffa3372`, `18b19e8`, 2026-12-13,
+  TypeScript-era): a prior sandbox instance DID transport a partial
+  lineage. "No transport" was true only of the current session's lineage.
+- `ac7a75e` (106 tests) remains unresolved on the remote — the figure
+  stays superseded.
+- The current lineage and the remote tip have diverged; transport of the
+  full measured tree is being handled as a whole-tree operation (see
+  TRANSPORT.md and the owner-side bundle path), never as a partial
+  overlay — a partial tree would be one nobody measured.
