@@ -13,6 +13,18 @@ AuditGPT executes adversarial test batteries against OpenAI-compatible agent end
 
 ---
 
+## Reliability Lab
+
+Continuous evaluation for agent configurations: stateful environments,
+independent grading that does not trust the agent's own success claim,
+release gates that block invariant-violating candidates, and evidence
+cross-verified by an independent Python library.
+
+See [RESULTS.md](RESULTS.md) for measured results, [RUNBOOK.md](RUNBOOK.md)
+for reproduction, and [REPRODUCE.sh](REPRODUCE.sh) for the 10-step verification.
+
+---
+
 ## Quickstart
 
 Run directly via `npx` (requires Node.js >= 18):
