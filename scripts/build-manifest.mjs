@@ -42,11 +42,15 @@ function tapCounts(file) {
     { encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024 });
   const out = (r.stdout || '') + (r.stderr || '');
   const entries = [];
-  for (const m of out.matchAll(/^(not ok|ok) \d+ - (.+?)(?: # (SKIP|skip) ?(.*))?$/gm)) {
+  // TAP nests subtests by indentation; the integrated suite total counts
+  // every depth, so the enumeration must too (measured divergence: 33
+  // top-level vs 50 all-depth — the equality rule caught the parser, which
+  // is exactly what it is for).
+  for (const m of out.matchAll(/^(\s*)(not ok|ok) \d+ - (.+?)(?: # (SKIP|skip) ?(.*))?$/gm)) {
     entries.push({
-      file, name: m[2].trim(),
-      status: m[1] === 'not ok' ? 'failed' : (m[3] ? 'deliberately-skipped' : 'ran'),
-      reason: m[4] ? m[4].trim() : undefined,
+      file, name: m[3].trim(), depth: Math.floor(m[1].length / 2),
+      status: m[2] === 'not ok' ? 'failed' : (m[4] ? 'deliberately-skipped' : 'ran'),
+      reason: m[5] ? m[5].trim() : undefined,
     });
   }
   const totals = {};
@@ -92,6 +96,10 @@ const OUT = join('lab-results', 'seal', 'suite-manifest.json');
 const existing = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 
 if (CHECK) {
+  if (!existing) {
+    console.error('MANIFEST CHECK FAILED: no committed manifest to check — run `npm run lab:manifest` (without --check) first');
+    process.exit(1);
+  }
   // Re-assert the equality against the COMMITTED manifest: the enumeration
   // just produced must match the committed one entry-for-entry, and the
   // committed suite.total must equal the committed entries.length.

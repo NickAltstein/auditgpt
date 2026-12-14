@@ -27,7 +27,7 @@ const RECORD = join('lab-results', 'seal', 'SEAL_RECORD.json');
 const ATTEST = 'RESULTS_ATTESTATION.md';
 
 const ARTIFACT_DIRS = ['lab-results/run-20261213042718'];
-const ARTIFACT_FILES = ['lab-results/negative-directions.json', 'lab-results/seal/suite-manifest.json'];
+const ARTIFACT_FILES = ['lab-results/negative-directions.json', 'lab-results/seal/suite-manifest.json', 'lab-results/seal/flake-sweep.json'];
 
 function collectArtifact() {
   const files = [];
@@ -49,7 +49,7 @@ if (process.argv[2] === '--verify') {
     if (!existsSync(p)) { bad.push(`${p}: MISSING`); continue; }
     if (sha256(p) !== h) bad.push(`${p}: HASH MISMATCH`);
   }
-  const agg = rec.aggregateOf.sort().join('\n');
+  const agg = Object.values(rec.files).sort().join('\n');
   if (createHash('sha256').update(agg).digest('hex') !== rec.artifactHash) bad.push('artifactHash: AGGREGATE MISMATCH');
   if (bad.length) { console.error('SEAL VERIFY FAILED:\n  ' + bad.join('\n  ')); process.exit(1); }
   console.log(`SEAL VERIFY OK: ${Object.keys(rec.files).length} files match, artifactHash ${rec.artifactHash.slice(0, 16)}… verified`);

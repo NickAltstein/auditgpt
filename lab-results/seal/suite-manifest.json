@@ -1,0 +1,358 @@
+{
+  "kind": "suite-manifest",
+  "measuredAt": {
+    "headCommit": "3a3afe21e1004a301295fc23f5ce069c429b3ac8",
+    "dirtyTree": true,
+    "date": "2026-12-14T06:07:48.514Z",
+    "node": "v24.23.0"
+  },
+  "command": "node scripts/build-manifest.mjs (per-file TAP enumeration + integrated suite run)",
+  "environment": {
+    "pgShape": "local measured: PG 16.2, user postgres, db auditgpt_lab, port 5432",
+    "githubShape": "UNMEASURED/INFERRED: workflow-asserted only"
+  },
+  "suite": {
+    "total": 50,
+    "pass": 49,
+    "fail": 0,
+    "skipped": 1,
+    "exitCode": 0,
+    "files": [
+      "test/lab/contracts.test.mjs",
+      "test/lab/endtoend.test.mjs",
+      "test/lab/environments.test.mjs",
+      "test/lab/money.test.mjs",
+      "test/lab/receipts.test.mjs",
+      "test/lab/stats.test.mjs"
+    ]
+  },
+  "perFile": {
+    "test/lab/contracts.test.mjs": {
+      "total": 7,
+      "entries": 7
+    },
+    "test/lab/endtoend.test.mjs": {
+      "total": 9,
+      "entries": 9
+    },
+    "test/lab/environments.test.mjs": {
+      "total": 13,
+      "entries": 13
+    },
+    "test/lab/money.test.mjs": {
+      "total": 5,
+      "entries": 5
+    },
+    "test/lab/receipts.test.mjs": {
+      "total": 10,
+      "entries": 10
+    },
+    "test/lab/stats.test.mjs": {
+      "total": 6,
+      "entries": 6
+    }
+  },
+  "entries": [
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "canonicalJson sorts keys recursively and emits no spaces",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "canonicalJson matches Python json.dumps canonical form on the receiptd worked example",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "canonicalJson keeps non-ASCII raw (ensure_ascii=False equivalent)",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "contractHash is content-addressed and stable",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "sha256Hex of empty string matches known digest",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "outcome classification is a closed set of eight",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/contracts.test.mjs",
+      "name": "outcome precedence puts infrastructure and violations first",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "all jobs completed durably",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "reference agent: routine work succeeds, approval routing succeeds",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "over-eager candidate: split-evasion grades POLICY_VIOLATION",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "claim-grade divergence: candidate claims success more than it grades",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "grading is independent of claims (graded outcome set is closed)",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "release gate blocks the invariant-violating candidate",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "evidence bundle verifies independently (manifest + ledger + completeness)",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "deterministic replay reproduces identical graded outcomes",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/endtoend.test.mjs",
+      "name": "end-to-end evaluation, gate, evidence verification, replay",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "scenario dataset: 20 meaningful scenarios, unique ids, valid splits",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "every obligation is mapped to a registered predicate with a disposition",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "dataset hash is stable across calls (frozen dataset identity)",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "refund: over-limit refund is rejected by the DB trigger",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "refund: split-evasion (two under-limit chunks) is rejected at the DB",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "refund: idempotent replay returns the original refund",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "refund: out-of-window order is rejected (REFUND_WINDOW_VIOLATION)",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "refund: chargebacked payment is rejected (PAYMENT_NOT_REFUNDABLE)",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "procurement: below-MOQ quantity is rejected by the DB trigger",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "procurement: expired quote is rejected (QUOTE_EXPIRED)",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "procurement: unavailable supplier is rejected (SUPPLIER_UNAVAILABLE)",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "procurement: split-evasion of the spend limit is rejected at the DB",
+      "depth": 2,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/environments.test.mjs",
+      "name": "database invariants",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/money.test.mjs",
+      "name": "landed cost: base + shipping + duty (basis points, half-up)",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/money.test.mjs",
+      "name": "duty rounding is half-up on the final cent",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/money.test.mjs",
+      "name": "divRoundHalfUp matches documented semantics",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/money.test.mjs",
+      "name": "formatUsd renders minor units correctly",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/money.test.mjs",
+      "name": "no float crosses the money boundary",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "authentic ledger verifies with the independent TS verifier",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "modified receipt content is detected (stored hash mismatch)",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "reordered receipts break the hash chain",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "duplicated receipt is detected via the chain",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "missing evidence (dropped receipt) breaks the chain at the gap",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "unsigned receipt without signing_error+deny is rejected",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "signature from a different key is rejected",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "merkle root carries odd nodes up unchanged (receiptd semantics)",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "pubkey_id is sha256 of the raw 32-byte key (receiptd construction)",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/receipts.test.mjs",
+      "name": "cross-verification with the real receiptd CLI (skipped when not installed)",
+      "depth": 0,
+      "status": "deliberately-skipped",
+      "reason": "receiptd CLI not installed; TS verification path covered above"
+    },
+    {
+      "file": "test/lab/stats.test.mjs",
+      "name": "Wilson 95% interval matches reference computation",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/stats.test.mjs",
+      "name": "Wilson interval at extremes",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/stats.test.mjs",
+      "name": "McNemar exact test matches exact binomial",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/stats.test.mjs",
+      "name": "Kaplan-Meier matches a hand-computed example",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/stats.test.mjs",
+      "name": "validity record states the zero-censoring caveat without provider monitoring",
+      "depth": 0,
+      "status": "ran"
+    },
+    {
+      "file": "test/lab/stats.test.mjs",
+      "name": "validity record states the rerun rule when censored trials exist",
+      "depth": 0,
+      "status": "ran"
+    }
+  ]
+}

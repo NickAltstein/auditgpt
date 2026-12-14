@@ -21,8 +21,14 @@
 //
 // Usage: node scripts/negative-directions.mjs [--record] [--quiet]
 // Requires the pinned PG shape: AUDITGPT_LAB_PGUSER etc. exported.
+//
+// SEALED-EVIDENCE RULE (caught by REPRODUCE step 7): the committed JSON is
+// sealed evidence. Default mode ASSERTS the fresh measurement against it and
+// against the script's expectations WITHOUT rewriting the file (a rewrite
+// would change its hash and break the seal mid-reproduction). Only --record
+// writes, for deliberate regeneration followed by re-sealing.
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const QUIET = process.argv.includes('--quiet');
@@ -66,7 +72,7 @@ function runSuite(pgAbsent) {
   const files = ['test/lab/contracts.test.mjs', 'test/lab/endtoend.test.mjs',
     'test/lab/environments.test.mjs', 'test/lab/money.test.mjs',
     'test/lab/receipts.test.mjs', 'test/lab/stats.test.mjs'];
-  const r = spawnSync(process.execPath, ['--test', ...files], {
+  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...files], {
     encoding: 'utf8', timeout: 600_000, env, maxBuffer: 64 * 1024 * 1024,
   });
   const out = (r.stdout || '') + (r.stderr || '');
@@ -143,14 +149,28 @@ const record = {
   pgTopLevelTests: PG_TOP_TESTS,
 };
 
-mkdirSync('lab-results/seal', { recursive: true });
 const outPath = join('lab-results', 'negative-directions.json');
-writeFileSync(outPath, JSON.stringify(record, null, 2) + '\n');
+// Cross-check against the committed measurement (staleness/supersession):
+// its recorded per-quadrant counts must reproduce exactly.
+if (!RECORD && existsSync(outPath)) {
+  const committed = JSON.parse(readFileSync(outPath, 'utf8'));
+  for (const [quad, res] of Object.entries(results)) {
+    if (!res.measured) continue;
+    const c = committed.results?.[quad]?.measured;
+    if (c && (c.tests !== res.measured.tests || c.fail !== res.measured.fail ||
+              c.skipped !== res.measured.skipped || committed.results[quad].exitCode !== res.exitCode)) {
+      failures.push(`${quad}: committed measurement ${JSON.stringify(c)} does not reproduce (fresh ${JSON.stringify(res.measured)}) — regenerate with --record and re-seal`);
+    }
+  }
+}
+if (RECORD) {
+  mkdirSync('lab-results/seal', { recursive: true });
+  writeFileSync(outPath, JSON.stringify(record, null, 2) + '\n');
+}
 if (failures.length) {
   console.error('NEGATIVE-DIRECTIONS MISMATCH:');
   for (const f of failures) console.error('  ' + f);
   process.exit(1);
 }
 console.log(`negative-directions at head ${headCommit.slice(0, 8)} (${dirty ? 'dirty' : 'clean'} tree); receiptd on PATH: ${receiptdOnPath}`);
-console.log('all measurable quadrants match the recorded expectations');
-console.log(`wrote ${outPath}`);
+console.log('all measurable quadrants match the recorded expectations' + (RECORD ? `; wrote ${outPath}` : ' (assert mode: committed evidence untouched)'));
