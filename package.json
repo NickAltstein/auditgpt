@@ -23,7 +23,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "test": "node --test test/assertions.test.mjs test/lab/*.test.mjs && node examples/test-runner.mjs",
