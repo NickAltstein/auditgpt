@@ -83,7 +83,7 @@ jobs:
           echo "PASS: unset PGUSER refused with exit 9 before any test"
 
       - name: Lab test suite (contracts, money, tamper matrix, statistics, DB invariants, end-to-end)
-        run: npm run test:lab
+        run: npm run test
 
       - name: Sealed-suite manifest — entries.length == suite.total, re-asserted fresh
         run: |
