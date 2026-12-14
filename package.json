@@ -29,7 +29,12 @@
     "test": "node --test test/assertions.test.mjs test/lab/*.test.mjs && node examples/test-runner.mjs",
     "build": "node build.mjs",
     "prepublishOnly": "npm run build && npm test",
-    "test:lab": "node --test test/lab/*.test.mjs"
+    "test:lab": "node test/lab/critical.mjs",
+    "test:lab:dev": "node test/lab/dev.mjs",
+    "lab:negative": "node scripts/negative-directions.mjs",
+    "lab:manifest": "node scripts/build-manifest.mjs",
+    "lab:seal": "node scripts/seal.mjs",
+    "lab:discipline": "node verify/discipline.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

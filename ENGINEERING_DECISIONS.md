@@ -169,3 +169,51 @@ harness with deterministic scheduling (no randomness, no clocks).
 
 **Why.** Simulating a crash in-process is not a crash; the guarantee being
 demonstrated is about processes dying mid-transaction.
+
+
+## ADR-013 — Criticality is about silent enforcement gaps, not resource needs
+
+**Decision.** A test is **acceptance-critical** if its silent absence would
+leave an enforcement gap that the release decision depends on; it is
+**non-critical** if it merely needs an optional resource. This criterion,
+not resource availability, decides fail-not-skip vs explicit-skip.
+
+| test | dependency | criticality | reason |
+| --- | --- | --- | --- |
+| `end-to-end evaluation, gate, evidence verification, replay` | PostgreSQL | **critical** (fail-not-skip) | the release-gate decision (compare verdict) and evidence verification are exercised only here; a silent skip would present a green suite with no gate evidence at all |
+| `database invariants` (12 subtests) | PostgreSQL | **critical** (fail-not-skip) | DB triggers enforce business invariants (e.g. over-limit refund rejection); a skip would hide the enforcement layer entirely |
+| `cross-verification with the real receiptd CLI` | receiptd | non-critical (explicit skip) | interop cross-check of an optional resource (ADR-002): the TS verifier is the enforcement path; receiptd adds an independent confirmation, and its absence hides nothing the gate depends on |
+
+**Why.** The opposite rule ("fail on any missing dependency") would make the
+suite unrunnable in every environment lacking one optional binary, training
+users to override failures — a worse enforcement gap than the skip itself.
+
+**Cost.** Two criticality classes to document; enforced by the strict entry
+(test/lab/critical.mjs) refusing the dev escape with exit 8 and pinning
+AUDITGPT_LAB_PGUSER before any test (exit 9 on unset).
+
+## ADR-014 — Measurements chain to heads; unresolvable heads are superseded
+
+**Decision.** Every measurement JSON records `measuredAt.headCommit` (and
+`dirtyTree`). A figure whose head cannot be resolved in the current history
+is superseded, never merged into current counts. This codifies the
+round-5 reconciliation (RECONCILIATION.md): prior sealed heads
+(`ac7a75e` — 106 tests; `a547f43` — 50 tests) belonged to sandbox-ephemeral
+repository instances destroyed with their sandboxes; the current clone
+contains neither object (verified: `git cat-file` fails for both; the reflog
+begins with this session's clone). The 106 figure was therefore **not
+reproducible and was caught** by the reconciliation check.
+
+**What the check got wrong before.** The 106 was recorded without a
+resolvable head chain; the both-absent negative count was inferred (2+7)
+instead of measured (2). What is measured now (sealed): per-quadrant exit
+codes and fail counts asserted by scripts/negative-directions.mjs, and the
+manifest equality `entries.length == suite.total` re-asserted fresh by
+REPRODUCE.sh step 6. Only the latter is sealed.
+
+**Why.** A verification claim that cannot name its artifact is unverifiable
+by construction; chaining to a head makes staleness visible and honesty
+cheap.
+
+**Cost.** Regenerating measurement JSONs after every test-changing commit;
+accepted — the regeneration is one command (`npm run lab:manifest`).

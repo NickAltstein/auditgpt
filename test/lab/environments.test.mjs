@@ -10,7 +10,7 @@ import {
   ALL_SCENARIOS,
   datasetHash,
 } from '../../build/lab.lib.js';
-import { pgAvailable, uniqueRunId } from './pg-helper.mjs';
+import { requirePg, uniqueRunId } from './pg-helper.mjs';
 
 test('scenario dataset: 20 meaningful scenarios, unique ids, valid splits', () => {
   assert.equal(ALL_SCENARIOS.length, 20);
@@ -59,10 +59,7 @@ test('dataset hash is stable across calls (frozen dataset identity)', () => {
 });
 
 test('database invariants', { timeout: 120_000 }, async (t) => {
-  if (!(await pgAvailable())) {
-    t.skip('PostgreSQL not reachable (set AUDITGPT_LAB_PGHOST etc.); invariant tests skipped');
-    return;
-  }
+  if (!(await requirePg(t))) return;
   const db = new LabDb();
   await ensureLabSchema(db);
   t.after(() => db.close());

@@ -29,6 +29,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: matrix.node-version == '20.x'
 
+      - name: Discipline lint (shell pipefail, truncation pipes, yaml pipes, label styles)
+        run: node verify/discipline.mjs
+
       - name: Run verification test suite
         run: node examples/test-runner.mjs
 

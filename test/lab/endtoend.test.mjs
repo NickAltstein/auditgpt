@@ -18,13 +18,10 @@ import {
   compareRuns,
   ALL_SCENARIOS,
 } from '../../build/lab.lib.js';
-import { pgAvailable, uniqueRunId } from './pg-helper.mjs';
+import { requirePg, uniqueRunId } from './pg-helper.mjs';
 
 test('end-to-end evaluation, gate, evidence verification, replay', { timeout: 300_000 }, async (t) => {
-  if (!(await pgAvailable())) {
-    t.skip('PostgreSQL not reachable; end-to-end tests skipped (CI provides a Postgres service)');
-    return;
-  }
+  if (!(await requirePg(t))) return;
   const db = new LabDb();
   await ensureLabSchema(db);
   t.after(() => db.close());
