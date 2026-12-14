@@ -38,15 +38,39 @@ contained them. A count that no object in the artifact can re-derive is the
 exact defect the manifest-count-equality rule and `measuredAt.headCommit`
 chaining exist to catch. The catch is worth more than the count: from now on
 every measurement JSON carries `measuredAt.headCommit`, and any figure whose
-head cannot be re-derived is superseded, not cited.
+head cannot be resolved is treated as superseded, not as data.
 
-## Ruling on authority
+No previously sealed evidence was deleted — the current clone never had it
+(the complete reflog above is the proof). The honest wording is "not
+reproducible here and superseded", not "lost".
 
-- No prior sealed evidence has been deleted; it is superseded, not retracted.
-- RESULTS.md heads govern the rounds that produced them.
-- Until an owner-side transport succeeds (see TRANSPORT.md), the sealed
-  chain of this lineage exists only inside the sandbox — which is exactly
-  why transport is the round's first action, not an afterthought.
+## Resolution
+
+- The head named in `lab-results/negative-directions.json` and
+  `lab-results/seal/suite-manifest.json` (`measuredAt.headCommit`) is
+  authoritative for this round.
+- `ac7a75e` remains authoritative **for rounds 3–4 as an archived claim
+  only**; its objects are unrecoverable in this sandbox and the figure is
+  not carried into any current count.
+- This round's earlier work (fail-not-skip entry, four-quadrant
+  negative-direction measurement, manifest equality, seal chain, discipline
+  lint, REPRODUCE.sh) was rebuilt from the session record at the current
+  head; the rebuild is a single commit range so the reviewer sees it whole.
+
+## Transport (the round-5 action)
+
+The push was **attempted** this round before any other work. Exact failure,
+captured verbatim in `lab-results/seal/PUSH_FAILURE_LOG.txt`:
+
+```
+fatal: could not read Username for 'https://github.com': No such device or address
+push exit=128
+```
+
+This is the first round with a captured transport failure rather than a
+prose claim: git credential prompting is unavailable in the sandbox (no
+terminal, no credential helper, no token). Push, PR, CI runs, and
+attestation publication remain owner actions.
 
 ## Addendum (round 5, first remote contact): transport facts revise this record
 
