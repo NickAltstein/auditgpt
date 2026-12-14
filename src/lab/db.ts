@@ -173,7 +173,18 @@ CREATE TABLE IF NOT EXISTS lab.recovery_log (
 `;
 
 export async function ensureLabSchema(db: LabDb): Promise<void> {
-  await db.query(LAB_SCHEMA_DDL);
+  await db.withClient(async (client) => {
+    // Session-scoped advisory lock: serializes concurrent CREATE SCHEMA "lab"
+    // across parallel test files. Held across the multi-statement DDL so the
+    // losing connection waits for the winner's CREATE TABLE statements, not
+    // just the CREATE SCHEMA. Released in finally, not at transaction end.
+    await client.query('SELECT pg_advisory_lock(hashtext($1)::bigint)', ['ensureLabSchema']);
+    try {
+      await client.query(LAB_SCHEMA_DDL);
+    } finally {
+      await client.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)', ['ensureLabSchema']);
+    }
+  });
 }
 
 /** Sanitize a trial id into a valid, short PostgreSQL schema name. */
