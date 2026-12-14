@@ -26,16 +26,24 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/assertions.test.mjs && node examples/test-runner.mjs",
+    "test": "node --test test/assertions.test.mjs test/lab/*.test.mjs && node examples/test-runner.mjs",
     "build": "node build.mjs",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "test:lab": "node test/lab/critical.mjs",
+    "test:lab:dev": "node test/lab/dev.mjs",
+    "lab:negative": "node scripts/negative-directions.mjs",
+    "lab:manifest": "node scripts/build-manifest.mjs",
+    "lab:seal": "node scripts/seal.mjs",
+    "lab:discipline": "node verify/discipline.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
+    "@types/pg": "8.11.10",
     "chalk": "^5.4.1",
     "commander": "^13.1.0",
     "esbuild": "^0.25.0",
     "ora": "^8.2.0",
+    "pg": "8.23.1",
     "typescript": "^5.8.0",
     "yaml": "^2.7.0",
     "zod": "^3.24.2"

@@ -1,0 +1,56 @@
+{
+  "kind": "flake-sweep",
+  "measuredAt": {
+    "headCommit": "3a3afe21e1004a301295fc23f5ce069c429b3ac8",
+    "date": "2026-12-14T06:06:56.269Z"
+  },
+  "n": 5,
+  "method": "strict entry (npm run test:lab) re-run N times at the sealed head, same pinned PG shape; identical per-run outcome counts required",
+  "runs": [
+    {
+      "run": 1,
+      "tests": 50,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 1,
+      "exitCode": 0
+    },
+    {
+      "run": 2,
+      "tests": 50,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 1,
+      "exitCode": 0
+    },
+    {
+      "run": 3,
+      "tests": 50,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 1,
+      "exitCode": 0
+    },
+    {
+      "run": 4,
+      "tests": 50,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 1,
+      "exitCode": 0
+    },
+    {
+      "run": 5,
+      "tests": 50,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 1,
+      "exitCode": 0
+    }
+  ],
+  "identicalOutcomeCounts": true,
+  "flakes": 0,
+  "passCondition": "zero flakes in N=5 runs at the sealed head",
+  "passed": true,
+  "claim": "0 flakes in 5 strict-suite runs at head 3a3afe21e1004a301295fc23f5ce069c429b3ac8 — a claim about THIS sealed head, not inherited from any prior instance (RECONCILIATION.md)"
+}

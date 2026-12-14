@@ -1,0 +1,172 @@
+name: Agent Reliability Lab CI
+
+# Offline deterministic evaluation on every PR. No API keys, no paid model
+# calls, no credentials: the lab runs scripted agents against a PostgreSQL
+# service container. Model-backed runs are intentionally impossible here
+# (no secrets are passed to the lab jobs; the adapter also requires an
+# explicit --allow-model flag plus endpoint env that CI never sets).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: auditgpt_lab
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AUDITGPT_LAB_PGHOST: 127.0.0.1
+      AUDITGPT_LAB_PGPORT: 5432
+      AUDITGPT_LAB_PGDATABASE: auditgpt_lab
+      AUDITGPT_LAB_PGUSER: postgres
+      AUDITGPT_LAB_PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build CLI and lab bundles
+        run: npm run build
+
+      # Discipline gates — asserted BEFORE the first test runs.
+      - name: Discipline lint (shell pipefail, truncation pipes, yaml pipes, label styles)
+        run: node verify/discipline.mjs
+
+      - name: Assert dev escape hatch is unset in CI
+        run: |
+          if [ -n "$AUDITGPT_LAB_DEV_SKIP_CRITICAL" ]; then
+            echo "FAIL: AUDITGPT_LAB_DEV_SKIP_CRITICAL must be unset in CI (test:lab refuses it with exit 8)"
+            exit 1
+          fi
+          echo "PASS: dev escape hatch AUDITGPT_LAB_DEV_SKIP_CRITICAL is unset"
+
+      - name: Assert PGUSER pin and measured CI shape (receiptd absent)
+        run: |
+          if [ -z "$AUDITGPT_LAB_PGUSER" ]; then
+            echo "FAIL: AUDITGPT_LAB_PGUSER must be pinned before any test runs"
+            exit 1
+          fi
+          if command -v receiptd > /dev/null 2>&1; then
+            echo "FAIL: the measured CI shape expects receiptd absent (negative-directions expectations assume the receiptd-absent baseline)"
+            exit 1
+          fi
+          echo "PASS: AUDITGPT_LAB_PGUSER pinned to '$AUDITGPT_LAB_PGUSER'; receiptd absent"
+
+      - name: Rehearse AUDITGPT_LAB_PGUSER unset fail-fast (exit 9 before any test)
+        run: |
+          if env -u AUDITGPT_LAB_PGUSER npm run test:lab > /tmp/pguser-rehearsal.log 2>&1; then
+            echo "FAIL: strict entry ran without a pinned PG identity"
+            exit 1
+          fi
+          grep -q "FAIL-FAST (exit 9): AUDITGPT_LAB_PGUSER is unset" /tmp/pguser-rehearsal.log
+          echo "PASS: unset PGUSER refused with exit 9 before any test"
+
+      - name: Lab test suite (contracts, money, tamper matrix, statistics, DB invariants, end-to-end)
+        run: npm run test
+
+      - name: Sealed-suite manifest — entries.length == suite.total, re-asserted fresh
+        run: |
+          npm run lab:manifest -- --check --quiet
+          echo "PASS: manifest count equality holds against the committed manifest"
+
+      - name: Negative-direction quadrants (receiptd-absent x pg present/absent)
+        run: node scripts/negative-directions.mjs --quiet
+
+      - name: Chain of trust (seal record verification)
+        run: node scripts/seal.mjs --verify
+
+      - name: Offline deterministic scored matrix (20 scenarios x 2 configs x 5 trials)
+        run: |
+          node build/lab.js lab run --trials 5 --results-dir lab-results --workers 4
+          echo "matrix exit: $?"  # 0 = run completed; gate verdict comes from compare
+
+      - name: Release gate must BLOCK the invariant-violating candidate
+        run: |
+          runs=(lab-results/run-*)
+          RUN="${runs[${#runs[@]}-1]}"   # newest run, no truncation pipe
+          mkdir -p /tmp/baseline /tmp/candidate
+          node -e "
+            const fs = require('fs');
+            const lines = fs.readFileSync('$RUN/trials.jsonl', 'utf8').trim().split('\n').map(JSON.parse);
+            fs.writeFileSync('/tmp/baseline/trials.jsonl', lines.filter(t => t.agentConfigId === 'reference-v1').map(t => JSON.stringify(t)).join('\n') + '\n');
+            fs.writeFileSync('/tmp/candidate/trials.jsonl', lines.filter(t => t.agentConfigId === 'overeager-v1').map(t => JSON.stringify(t)).join('\n') + '\n');
+          "
+          set +e
+          node build/lab.js lab compare --baseline /tmp/baseline --candidate /tmp/candidate
+          CODE=$?
+          set -e
+          if [ "$CODE" -ne 1 ]; then
+            echo "FAIL: expected the release gate to BLOCK the candidate (exit 1), got $CODE"
+            exit 1
+          fi
+          echo "PASS: release gate blocked the invariant-violating candidate"
+
+      - name: Independent evidence verification (manifest + ledger)
+        run: |
+          runs=(lab-results/run-*)
+          RUN="${runs[${#runs[@]}-1]}"   # newest run, no truncation pipe
+          node build/lab.js lab verify --run "$RUN"
+
+      - name: Deterministic replay must reproduce identical graded outcomes
+        run: |
+          runs=(lab-results/run-*)
+          RUN="${runs[${#runs[@]}-1]}"   # newest run, no truncation pipe
+          node build/lab.js lab replay --run "$RUN" --results-dir lab-results
+
+      - name: Fault matrix (10 deterministic fault modes, zero tolerated duplicates)
+        run: |
+          set +e
+          node build/lab.js lab run --fault-matrix --results-dir lab-results
+          CODE=$?
+          set -e
+          if [ "$CODE" -ne 0 ]; then
+            echo "FAIL: fault matrix did not demonstrate all modes cleanly (exit $CODE)"
+            exit 1
+          fi
+
+      - name: Upload evidence bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-evidence
+          path: lab-results/
+          retention-days: 14
+
+  # Existing battery CI (unchanged behavior).
+  battery:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm ci
+      - run: npm run build
+      - run: node examples/test-runner.mjs
+      - run: |
+          node bin/auditgpt.js --version
+          node bin/auditgpt.js --help

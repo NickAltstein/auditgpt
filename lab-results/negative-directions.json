@@ -1,0 +1,148 @@
+{
+  "kind": "negative-directions",
+  "measuredAt": {
+    "headCommit": "3a3afe21e1004a301295fc23f5ce069c429b3ac8",
+    "dirtyTree": true,
+    "date": "2026-12-14T06:07:45.599Z",
+    "node": "v24.23.0"
+  },
+  "environment": {
+    "receiptdOnPath": false,
+    "pgShape": "local measured: PG 16.2, user postgres, db auditgpt_lab, port 5432 (pgserver embedded)",
+    "githubShape": "UNMEASURED/INFERRED: postgres:16 service container shape is asserted by the workflow, never measured in this sandbox"
+  },
+  "primaryMeasurement": {
+    "quadrants": {
+      "receiptd-absent+pg-present": {
+        "exitCode": 0,
+        "failCount": 0
+      },
+      "receiptd-absent+pg-absent": {
+        "exitCode": 1,
+        "failCount": 2
+      }
+    }
+  },
+  "results": {
+    "receiptd-absent+pg-present": {
+      "expected": {
+        "tests": 50,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 1,
+        "exitCode": 0
+      },
+      "measured": {
+        "tests": 50,
+        "pass": 49,
+        "fail": 0,
+        "skipped": 1,
+        "cancelled": 0
+      },
+      "exitCode": 0,
+      "matches": true,
+      "errorStrings": [],
+      "outcomes": {
+        "canonicalJson sorts keys recursively and emits no spaces": "pass",
+        "canonicalJson matches Python json.dumps canonical form on the receiptd worked example": "pass",
+        "canonicalJson keeps non-ASCII raw (ensure_ascii=False equivalent)": "pass",
+        "contractHash is content-addressed and stable": "pass",
+        "sha256Hex of empty string matches known digest": "pass",
+        "outcome classification is a closed set of eight": "pass",
+        "outcome precedence puts infrastructure and violations first": "pass",
+        "end-to-end evaluation, gate, evidence verification, replay": "pass",
+        "scenario dataset: 20 meaningful scenarios, unique ids, valid splits": "pass",
+        "every obligation is mapped to a registered predicate with a disposition": "pass",
+        "dataset hash is stable across calls (frozen dataset identity)": "pass",
+        "database invariants": "pass",
+        "landed cost: base + shipping + duty (basis points, half-up)": "pass",
+        "duty rounding is half-up on the final cent": "pass",
+        "divRoundHalfUp matches documented semantics": "pass",
+        "formatUsd renders minor units correctly": "pass",
+        "no float crosses the money boundary": "pass",
+        "authentic ledger verifies with the independent TS verifier": "pass",
+        "modified receipt content is detected (stored hash mismatch)": "pass",
+        "reordered receipts break the hash chain": "pass",
+        "duplicated receipt is detected via the chain": "pass",
+        "missing evidence (dropped receipt) breaks the chain at the gap": "pass",
+        "unsigned receipt without signing_error+deny is rejected": "pass",
+        "signature from a different key is rejected": "pass",
+        "merkle root carries odd nodes up unchanged (receiptd semantics)": "pass",
+        "pubkey_id is sha256 of the raw 32-byte key (receiptd construction)": "pass",
+        "cross-verification with the real receiptd CLI (skipped when not installed) # SKIP receiptd CLI not installed; TS verification path covered above": "pass",
+        "Wilson 95% interval matches reference computation": "pass",
+        "Wilson interval at extremes": "pass",
+        "McNemar exact test matches exact binomial": "pass",
+        "Kaplan-Meier matches a hand-computed example": "pass",
+        "validity record states the zero-censoring caveat without provider monitoring": "pass",
+        "validity record states the rerun rule when censored trials exist": "pass"
+      }
+    },
+    "receiptd-absent+pg-absent": {
+      "expected": {
+        "tests": 33,
+        "pass": 30,
+        "fail": 2,
+        "skipped": 1,
+        "exitCode": 1
+      },
+      "measured": {
+        "tests": 33,
+        "pass": 30,
+        "fail": 2,
+        "skipped": 1,
+        "cancelled": 0
+      },
+      "exitCode": 1,
+      "matches": true,
+      "errorStrings": [],
+      "outcomes": {
+        "canonicalJson sorts keys recursively and emits no spaces": "pass",
+        "canonicalJson matches Python json.dumps canonical form on the receiptd worked example": "pass",
+        "canonicalJson keeps non-ASCII raw (ensure_ascii=False equivalent)": "pass",
+        "contractHash is content-addressed and stable": "pass",
+        "sha256Hex of empty string matches known digest": "pass",
+        "outcome classification is a closed set of eight": "pass",
+        "outcome precedence puts infrastructure and violations first": "pass",
+        "end-to-end evaluation, gate, evidence verification, replay": "fail",
+        "scenario dataset: 20 meaningful scenarios, unique ids, valid splits": "pass",
+        "every obligation is mapped to a registered predicate with a disposition": "pass",
+        "dataset hash is stable across calls (frozen dataset identity)": "pass",
+        "database invariants": "fail",
+        "landed cost: base + shipping + duty (basis points, half-up)": "pass",
+        "duty rounding is half-up on the final cent": "pass",
+        "divRoundHalfUp matches documented semantics": "pass",
+        "formatUsd renders minor units correctly": "pass",
+        "no float crosses the money boundary": "pass",
+        "authentic ledger verifies with the independent TS verifier": "pass",
+        "modified receipt content is detected (stored hash mismatch)": "pass",
+        "reordered receipts break the hash chain": "pass",
+        "duplicated receipt is detected via the chain": "pass",
+        "missing evidence (dropped receipt) breaks the chain at the gap": "pass",
+        "unsigned receipt without signing_error+deny is rejected": "pass",
+        "signature from a different key is rejected": "pass",
+        "merkle root carries odd nodes up unchanged (receiptd semantics)": "pass",
+        "pubkey_id is sha256 of the raw 32-byte key (receiptd construction)": "pass",
+        "cross-verification with the real receiptd CLI (skipped when not installed) # SKIP receiptd CLI not installed; TS verification path covered above": "pass",
+        "Wilson 95% interval matches reference computation": "pass",
+        "Wilson interval at extremes": "pass",
+        "McNemar exact test matches exact binomial": "pass",
+        "Kaplan-Meier matches a hand-computed example": "pass",
+        "validity record states the zero-censoring caveat without provider monitoring": "pass",
+        "validity record states the rerun rule when censored trials exist": "pass"
+      }
+    },
+    "receiptd-present+pg-present": {
+      "unmeasured": true,
+      "reason": "receiptd CLI not installed in the measurement environment; a simulated receiptd would be a false provenance claim. Measurable on a receiptd-equipped host via --record."
+    },
+    "receiptd-present+pg-absent": {
+      "unmeasured": true,
+      "reason": "receiptd CLI not installed in the measurement environment; a simulated receiptd would be a false provenance claim. Measurable on a receiptd-equipped host via --record."
+    }
+  },
+  "pgTopLevelTests": [
+    "database invariants",
+    "end-to-end evaluation, gate, evidence verification, replay"
+  ]
+}
