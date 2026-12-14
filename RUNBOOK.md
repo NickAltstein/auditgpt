@@ -70,3 +70,8 @@ npm install && npm run build
 Step 10 rehearses the `AUDITGPT_LAB_PGUSER`-unset fail-fast; step 9 the
 dev-escape refusal; step 5 the four-quadrant negative directions; step 6 the
 manifest count equality re-asserted fresh against the committed manifest.
+
+`REPRODUCE.sh` refuses to run (exit 8) when the `receiptd` shape differs from
+the pinned one. Run with `receiptd` removed from `PATH` for the
+`receiptd`-absent shape; use `--record` to opt into a different shape
+explicitly.

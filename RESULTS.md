@@ -51,6 +51,8 @@ history are **superseded**, not merged — see
 | equality re-asserted fresh | `--check` mode recomputes a full enumeration + integrated count and compares entry-for-entry against the committed manifest; exercised by REPRODUCE.sh step 6 |
 | what the rule caught before sealing | the per-file TAP parser enumerated only top-level tests (33) while the integrated run counts subtests (50) — **the count-equality rule refused to write the manifest** until the parser was fixed. A wrong count caught by a check, not a right count never checked |
 
+Test counts from Node's test runner are conditional on parent test setup success. When `database invariants` threw at `ensureLabSchema` on CI, its 9 nested subtests never registered, producing `# tests 41` instead of `50`. This is why the same command produced different counts on CI vs. local, and why the manifest assertion (`entries.length == suite.total`) held after the fix (`e20326c`) but would have failed had the race been intermittent rather than deterministic. Verifiers should expect the count to reflect parent-test completion, not declared test inventory.
+
 ## Flake sweep — claim scoped to the sealed head
 
 | metric | number | conditions |
