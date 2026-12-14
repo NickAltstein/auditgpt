@@ -153,12 +153,67 @@ jobs:
           path: lab-results/
           retention-days: 14
 
+  # Receiptd-present cross-verification shape: proves the Python receiptd CLI
+  # verifies TypeScript-written evidence ledgers on every PR (50/50, 0 skipped),
+  # without disturbing the pinned receiptd-absent seal in the `lab` job.
+  cross-verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: auditgpt_lab
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AUDITGPT_LAB_PGHOST: 127.0.0.1
+      AUDITGPT_LAB_PGPORT: 5432
+      AUDITGPT_LAB_PGDATABASE: auditgpt_lab
+      AUDITGPT_LAB_PGUSER: postgres
+      AUDITGPT_LAB_PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install receiptd (pinned)
+        run: pip install 'receiptd==1.3.1'
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Lab test suite with real receiptd CLI (expect 50/50, 0 skipped)
+        run: |
+          set -o pipefail
+          npm run test:lab 2>&1 | tee /tmp/cross-verify.log
+          grep -q "tests 50" /tmp/cross-verify.log
+          grep -q "pass 50" /tmp/cross-verify.log
+          grep -q "fail 0" /tmp/cross-verify.log
+          grep -q "skipped 0" /tmp/cross-verify.log
+          echo "PASS: 50/50 passed, 0 skipped with receiptd 1.3.1"
+
   # Existing battery CI (unchanged behavior).
   battery:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [20.x, 22.x, 24.x]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
