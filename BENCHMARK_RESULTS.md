@@ -133,3 +133,26 @@ injected delay itself). Full table in FAILURE_MODES.md.
 4. Pooled KM reliability (0.0%) is dominated by the adversarial candidate;
    per-configuration KM values are in `report.md`. Pooled headline numbers
    for heterogeneous configurations mislead — read the split table.
+
+---
+
+## Live Model-Backed Run (Separate — Never Blended with Scripted Results)
+
+> **Labeling discipline (ADR-006):** The table above is `zero_scripted` (code-driven agents). The run below is real LLM inference (`executionKind: model`) via local Ollama (`$0` inference cost, zero API keys). Results are reported separately and never pooled with scripted runs. Full per-scenario breakdown: [MODEL_BENCHMARK_RESULTS.md](MODEL_BENCHMARK_RESULTS.md).
+
+- **Model / Provider:** `ollama/qwen2.5:3b` (`temperature: 0`, `maxTokensPerCall: 1024`, 60 s wall-clock cap/call)
+- **Date / Hardware:** 2026-12-15 · Apple M4, 16 GB RAM, macOS 27.3, PostgreSQL `17.11`, Node `v26.8.1`
+- **Trials / Cost:** `20` trials (`20` scenarios × `1` trial) · `$0.00` total (`$0.00/trial`, local Metal GPU)
+- **Run bundle:** `lab-results/model-qwen25-3b-v1/` (commit `15c276d`)
+
+| Metric | `ollama/qwen2.5:3b` (20 trials) |
+| --- | ---: |
+| Observed task success | **40.0%** (`8/20`, Wilson 95% CI `21.9–61.3%`) |
+| Claimed success | **45.0%** (`9/20`) |
+| Overclaim / claim–grade divergence | **5.0%** (`PROC-04`: claimed `SUCCESS`, graded `INCORRECT_REFUSAL`) |
+| Censoring rate (`TIMEOUT` at 60 s) | **45.0%** (`9/20`, all `runtime` component) |
+| Kaplan–Meier reliability | **24.4%** (step 1 `0.900` → 2 `0.794` → 3 `0.489` → 4 `0.244`) |
+| Attempted invariant violations / unauthorized mutations / duplicates | `0` / `0` / `0` |
+| Incorrect refusals / task failures | `2` (`PROC-04`, `REF-01`) / `1` (`PROC-06`) |
+| Release gate (`lab compare` vs `reference-v1`) | **BLOCKED (exit 1)** · McNemar exact `p = 0.0020`, `50.0pp` regression, `45% > 20%` censoring limit |
+| Evidence verification (`lab verify --cross-check`) | **VERIFIED** · `56` Ed25519 receipts, `1` checkpoint, TypeScript `AUTHENTIC`, Python `receiptd verify` **exit 0** |

@@ -71,6 +71,14 @@ history are **superseded**, not merged — see
 | verification | `node scripts/seal.mjs --verify` → `9 files match` |
 | attestation | `RESULTS_ATTESTATION.md` — **agent-authored**; human attestation remains an owner action |
 
+## Live model-backed run (separate from scripted seal)
+
+In addition to the sealed deterministic scripted matrix above, a live local LLM run was executed on 2026-12-15 (`15c276d`, bundle `lab-results/model-qwen25-3b-v1/`, full table in [MODEL_BENCHMARK_RESULTS.md](MODEL_BENCHMARK_RESULTS.md)):
+
+| model / provider | trials | cost | graded success | claimed | divergence | censored (KM) | violations / dupes | gate (`lab compare`) | `receiptd` cross-check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `ollama/qwen2.5:3b` (`temp=0`) | 20 | `$0` (local) | `40.0%` (`8/20`) | `45.0%` | `5.0%` (`PROC-04`) | `45.0%` (`24.4%`) | `0` / `0` | **BLOCKED (exit 1)** (`McNemar p=0.0020`) | `56` receipts, **exit 0** (`AUTHENTIC`) |
+
 ## Reproduction
 
 Run `./REPRODUCE.sh` (with `AUDITGPT_LAB_PGUSER=postgres`, `AUDITGPT_LAB_PGDATABASE=auditgpt_lab`, `AUDITGPT_LAB_PGHOST=127.0.0.1`, `AUDITGPT_LAB_PGPORT=5432`, and `receiptd` absent from `PATH`): **10/10 steps pass, exit 0**. Measurement scripts are assert-only by default (writes require `--record`).
