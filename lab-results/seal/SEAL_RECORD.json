@@ -1,8 +1,8 @@
 {
   "kind": "seal-record",
   "measuredAt": {
-    "headCommit": "3a3afe21e1004a301295fc23f5ce069c429b3ac8",
-    "date": "2026-12-14T06:07:48.550Z"
+    "headCommit": "a1a446b4b94c6ab659dc513263cc2884ba39224c",
+    "date": "2026-12-15T21:12:23.371Z"
   },
   "artifactDescription": "committed run bundle (lab-results/run-20261213042718) + negative-directions measurement + sealed-suite manifest",
   "files": {
@@ -12,10 +12,10 @@
     "lab-results/run-20261213042718/receipts.jsonl": "91f84c3d1d012ac0280d3643a3d3b6900bc48a0064dea866e1b2e881ee5dc500",
     "lab-results/run-20261213042718/report.md": "015066842e4a293f1ba9210dad3cf262f56f9b1b16b5d3956b022bad6c409230",
     "lab-results/run-20261213042718/trials.jsonl": "b5c4a15b0c45bb63962163f2c2829d31749f4d89126427987bbb2b97ca5e7a47",
-    "lab-results/negative-directions.json": "29736141517bc0d98eeea6762d992c971d82f1568abcd0ab79d2f2bd961e2feb",
-    "lab-results/seal/suite-manifest.json": "15ecdd8c3f5bac2f815c4c0a51dc9f63bcbfa353442b86db79bfa19b84685214",
-    "lab-results/seal/flake-sweep.json": "f070794b900f1c6f0543f302d0c939088443caded128320b34207105ca47d90e"
+    "lab-results/negative-directions.json": "c41d7953cd58136e4c2fee22c4f99a977dfcb70eb436f8dc6ef04163d47b4d19",
+    "lab-results/seal/suite-manifest.json": "ad23e2069e8b01cc59e7277f7ba28f08b4c3c80f162d4c7f8d2252908484cee3",
+    "lab-results/seal/flake-sweep.json": "ff85ca87d686dd2fc20eab042b49063e7b45d27a3d86a868bb1006b05e520a7c"
   },
-  "artifactHash": "c2194a75bb7c277c23bbe495241bccaec243eaadb53b01622f5479612c7bd383",
+  "artifactHash": "b8fa3ec38021eeea82b6769dc821414909f3a102012a80a35941ab29ae54ab5d",
   "note": "recordHash (sha256 of this file) is published outward in RESULTS_ATTESTATION.md, never stored here"
 }

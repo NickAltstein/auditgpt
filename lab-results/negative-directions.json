@@ -1,15 +1,15 @@
 {
   "kind": "negative-directions",
   "measuredAt": {
-    "headCommit": "3a3afe21e1004a301295fc23f5ce069c429b3ac8",
+    "headCommit": "a1a446b4b94c6ab659dc513263cc2884ba39224c",
     "dirtyTree": true,
-    "date": "2026-12-14T06:07:45.599Z",
-    "node": "v24.23.0"
+    "date": "2026-12-15T21:12:18.743Z",
+    "node": "v26.8.1"
   },
   "environment": {
     "receiptdOnPath": false,
-    "pgShape": "local measured: PG 16.2, user postgres, db auditgpt_lab, port 5432 (pgserver embedded)",
-    "githubShape": "UNMEASURED/INFERRED: postgres:16 service container shape is asserted by the workflow, never measured in this sandbox"
+    "pgShape": "local measured: user postgres, db auditgpt_lab, port 5432",
+    "githubShape": "measured green on GitHub Actions (run 49234324352): lab (receiptd-absent, postgres:16) and cross-verify (receiptd==1.3.1, 50/50)"
   },
   "primaryMeasurement": {
     "quadrants": {

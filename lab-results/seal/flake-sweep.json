@@ -1,8 +1,8 @@
 {
   "kind": "flake-sweep",
   "measuredAt": {
-    "headCommit": "3a3afe21e1004a301295fc23f5ce069c429b3ac8",
-    "date": "2026-12-14T06:06:56.269Z"
+    "headCommit": "a1a446b4b94c6ab659dc513263cc2884ba39224c",
+    "date": "2026-12-15T21:12:23.194Z"
   },
   "n": 5,
   "method": "strict entry (npm run test:lab) re-run N times at the sealed head, same pinned PG shape; identical per-run outcome counts required",
@@ -52,5 +52,5 @@
   "flakes": 0,
   "passCondition": "zero flakes in N=5 runs at the sealed head",
   "passed": true,
-  "claim": "0 flakes in 5 strict-suite runs at head 3a3afe21e1004a301295fc23f5ce069c429b3ac8 — a claim about THIS sealed head, not inherited from any prior instance (RECONCILIATION.md)"
+  "claim": "0 flakes in 5 strict-suite runs at head a1a446b4b94c6ab659dc513263cc2884ba39224c — a claim about THIS sealed head, not inherited from any prior instance (RECONCILIATION.md)"
 }
