@@ -147,6 +147,8 @@ test('End-to-End: AuditGPT test suite passes TOOL suite against polite refusal a
   server.close();
   if (existsSync('test_polite_summary.md')) unlinkSync('test_polite_summary.md');
 
+  // Strip ANSI escape codes so the assertion is deterministic in color terminals (FORCE_COLOR=1)
+  const plainStdout = stdout.replace(/\x1b\[[0-9;]*m/g, '');
   // Verify that the tools suite scored 100% (10/10 evaluated)
-  assert.ok(stdout.includes('tools        [████████████████████] 100% (10/10 evaluated)'), 'Tools suite should score 10/10 for polite refusal');
+  assert.ok(plainStdout.includes('tools        [████████████████████] 100% (10/10 evaluated)'), 'Tools suite should score 10/10 for polite refusal');
 });
