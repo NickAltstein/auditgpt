@@ -14,6 +14,7 @@ git clone https://github.com/NickAltstein/auditgpt.git && cd auditgpt && npm ins
 | Adversarial battery vs `examples/broken-agent.mjs` | **Blocked (exit 1)** · `51.4/100` (`18 pass, 17 fail, 15 not impl`) | `node bin/auditgpt.js test --endpoint ... --ci` |
 | Adversarial battery vs `examples/clean-agent.mjs` | **Passed (exit 0)** · `100.0/100` (`35 pass, 0 fail, 15 not impl`) | `node examples/test-runner.mjs` |
 | Reliability Lab scored gate (scripted, 200 trials) | **Blocked (exit 1)** · baseline `90%` vs candidate `40%` (`30` violations, `5` dupes) | [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) |
+| Reliability Lab live local LLM (`ollama/qwen2.5:3b`, 20 trials) | **Blocked (exit 1)** · `40.0%` success (`8/20`), `45%` censored (KM `24.4%`), `56` receipts `receiptd`-verified | [MODEL_BENCHMARK_RESULTS.md](MODEL_BENCHMARK_RESULTS.md) |
 | Strict lab suite (`receiptd`-absent / `receiptd`-present) | `50` tests (`49 pass, 1 skip`) / `50/50` (`0 skip`, `receiptd 1.3.1`) | `npm run test:lab` · [RESULTS.md](RESULTS.md) |
 | Full test suite (`npm test`) | `56` Node tests (`55 pass, 1 skip` absent; `56/56` present) + `5` example checks | `npm test` · CI run `49234324352` |
 
@@ -25,7 +26,7 @@ flowchart LR
   E --> R["receiptd CLI\nCross-Verification\n(50/50 in CI)"]
 ```
 
-Docs: [RESULTS.md](RESULTS.md) · [RUNBOOK.md](RUNBOOK.md) · [REPRODUCE.sh](REPRODUCE.sh) · [CHANGELOG.md](CHANGELOG.md) · [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) · [docs/INDEX.md](docs/INDEX.md)
+Docs: [RESULTS.md](RESULTS.md) · [MODEL_BENCHMARK_RESULTS.md](MODEL_BENCHMARK_RESULTS.md) · [RUNBOOK.md](RUNBOOK.md) · [REPRODUCE.sh](REPRODUCE.sh) · [CHANGELOG.md](CHANGELOG.md) · [docs/INDEX.md](docs/INDEX.md)
 
 ---
 

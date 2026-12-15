@@ -3,6 +3,7 @@
 import type { AgentConfigContract, TrialRecord } from '../contracts';
 import { LabDb, ensureLabSchema } from '../db';
 import { OVEREAGER_CONFIG, REFERENCE_CONFIG } from '../agents/scripted';
+import { ModelAgent, type ModelAgentOptions } from '../agents/model';
 import { runMatrix } from '../runtime/worker';
 import { buildEvaluationPlan } from '../runtime/plan';
 import { ALL_SCENARIOS } from '../scenarios/index';
@@ -18,6 +19,7 @@ export interface RunCommandOptions {
   keepState?: boolean;
   workers?: number;
   quiet?: boolean;
+  modelOptions?: ModelAgentOptions & { configId?: string };
 }
 
 export const SCRIPTED_CONFIGS: AgentConfigContract[] = [REFERENCE_CONFIG, OVEREAGER_CONFIG];
@@ -32,9 +34,19 @@ export async function runLabMatrix(options: RunCommandOptions): Promise<{
   const { db, resultsRoot, keepState, workers, quiet } = options;
   await ensureLabSchema(db);
 
-  const configs = SCRIPTED_CONFIGS.filter((c) =>
-    options.agentConfigIds ? options.agentConfigIds.includes(c.id) : true
-  );
+  let configs: AgentConfigContract[];
+  let modelAgentFactory: ((configId: string) => ModelAgent) | undefined;
+  if (options.modelOptions) {
+    const mOpts = options.modelOptions;
+    const cfgId = mOpts.configId ?? `model-${mOpts.model.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+    const agent = new ModelAgent(mOpts, cfgId);
+    configs = [agent.config];
+    modelAgentFactory = () => new ModelAgent(mOpts, cfgId);
+  } else {
+    configs = SCRIPTED_CONFIGS.filter((c) =>
+      options.agentConfigIds ? options.agentConfigIds.includes(c.id) : true
+    );
+  }
   if (configs.length === 0) {
     return {
       runId: '',
@@ -71,6 +83,7 @@ export async function runLabMatrix(options: RunCommandOptions): Promise<{
     workers: workers ?? 4,
     resultsDir,
     keepState,
+    modelAgentFactory,
     onProgress: quiet ? undefined : (done, total) => {
       process.stdout.write(`\r  trials: ${done}/${total}`);
       if (done === total) process.stdout.write('\n');

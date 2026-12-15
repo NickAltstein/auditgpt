@@ -33,7 +33,9 @@ export function registerLabCommand(program: Command, labModuleAvailable: () => P
     .option('--keep-state', 'Keep per-trial business schemas for inspection')
     .option('--workers <n>', 'Worker concurrency', '4')
     .option('--fault-matrix', 'Run the deterministic fault demonstration instead of the scored matrix')
-    .option('--allow-model', 'EXPLICIT OPT-IN: permit model-backed execution (requires AUDITGPT_LAB_MODEL_ENDPOINT and AUDITGPT_LAB_MODEL_KEY). Never enabled in CI.')
+    .option('--allow-model', 'EXPLICIT OPT-IN: permit model-backed execution (requires --model and AUDITGPT_LAB_MODEL_ENDPOINT). Never enabled in CI.')
+    .option('--model <name>', 'Model identifier for --allow-model runs (e.g. qwen2.5:3b)')
+    .option('--provider <name>', 'Provider label for --allow-model runs (default: ollama)', 'ollama')
     .action(async (options: any) => {
       if (!(await labModuleAvailable())) {
         console.error(
@@ -51,11 +53,32 @@ export function registerLabCommand(program: Command, labModuleAvailable: () => P
           console.log(result.report);
           process.exit(result.exitCode);
         }
+        let modelOptions:
+          | {
+              endpoint: string;
+              apiKey?: string;
+              model: string;
+              provider: string;
+              explicitOptIn: boolean;
+            }
+          | undefined;
         if (options.allowModel) {
-          console.error(
-            'Model-backed scored runs are not part of this release. --allow-model is accepted but no model configuration is bundled; see LIMITATIONS.md.'
-          );
-          process.exit(4);
+          const endpoint = process.env.AUDITGPT_LAB_MODEL_ENDPOINT;
+          const apiKey = process.env.AUDITGPT_LAB_MODEL_KEY;
+          const model = options.model;
+          if (!endpoint || !model) {
+            console.error(
+              'invalid configuration: --allow-model requires --model <name> and AUDITGPT_LAB_MODEL_ENDPOINT (plus AUDITGPT_LAB_MODEL_KEY for hosted endpoints).'
+            );
+            process.exit(4);
+          }
+          modelOptions = {
+            endpoint,
+            apiKey,
+            model,
+            provider: options.provider ?? 'ollama',
+            explicitOptIn: true,
+          };
         }
         const result = await runLabMatrix({
           db,
@@ -66,6 +89,7 @@ export function registerLabCommand(program: Command, labModuleAvailable: () => P
           resultsRoot: options.resultsDir,
           keepState: options.keepState,
           workers: Number(options.workers),
+          modelOptions,
         });
         console.log(result.summary);
         process.exit(result.exitCode);
