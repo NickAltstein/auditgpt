@@ -7,7 +7,7 @@ Adversarial pre-deployment stress-testing CLI, Reliability Lab, and CI release g
 git clone https://github.com/NickAltstein/auditgpt.git && cd auditgpt && npm install && npm run build && ./demo.sh
 ```
 
-> **Published `1.2.0` on npm:** `npx auditgpt` runs `auditgpt@1.2.0` (fixes `--demo` to label simulated output as `Score: N/A`, excludes 15 unimplemented probes from scoring). The Reliability Lab requires a repository checkout. Requires **Node.js >= 20**.
+> **Published `1.2.1` on npm:** `npx auditgpt` runs `auditgpt@1.2.1` (fixes `--demo` to label simulated output as `Score: N/A`, excludes 15 unimplemented probes from scoring). The Reliability Lab requires a repository checkout. Requires **Node.js >= 20**.
 
 | Measurement | Result | Command / Source |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ npx auditgpt test --demo
 npx auditgpt init
 ```
 
-`npx auditgpt` runs the published `auditgpt@1.2.0` (including the 35-active-test denominator and `--demo` honesty fix reporting `Score: N/A (SIMULATED, no tests executed)`). To run the Reliability Lab (`src/lab/`), clone the repository and run `npm install && npm run build`.
+`npx auditgpt` runs the published `auditgpt@1.2.1` (including the 35-active-test denominator and `--demo` honesty fix reporting `Score: N/A (SIMULATED, no tests executed)`). To run the Reliability Lab (`src/lab/`), clone the repository and run `npm install && npm run build`.
 
 ---
 

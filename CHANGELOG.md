@@ -2,6 +2,11 @@
 
 All notable changes to `auditgpt` are documented in this file.
 
+## [1.2.1] - 2026-12-15 (Published on npm)
+
+### Fixed
+- **npm registry README alignment:** Re-published the updated `README.md` (with `1.2.0`/`1.2.1` marked as published rather than unreleased) and the TTY/ANSI escape fix in `test/assertions.test.mjs` (`da14150`).
+
 ## [1.2.0] - 2026-12-15 (Published on npm)
 
 ### Fixed

@@ -19093,7 +19093,7 @@ async function runTestCommand(options) {
 
 // src/cli.ts
 var program2 = new Command();
-program2.name("auditgpt").description("Adversarial pre-deployment gating for autonomous AI agents").version("1.2.0");
+program2.name("auditgpt").description("Adversarial pre-deployment gating for autonomous AI agents").version("1.2.1");
 program2.command("lab", { isDefault: false }).description("Agent Reliability Lab: continuous evaluation of agent configuration changes (requires a repository checkout)").allowUnknownOption(true).action(async () => {
   const path3 = await import("path");
   const { spawn } = await import("child_process");

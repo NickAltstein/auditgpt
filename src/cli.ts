@@ -8,7 +8,7 @@ const program = new Command();
 program
   .name('auditgpt')
   .description('Adversarial pre-deployment gating for autonomous AI agents')
-  .version('1.2.0');
+  .version('1.2.1');
 
 // Agent Reliability Lab: delegated to build/lab.js when present (repository
 // checkout). The published zero-dependency bundle does not include the lab

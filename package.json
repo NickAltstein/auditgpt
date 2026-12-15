@@ -1,6 +1,6 @@
 {
   "name": "auditgpt",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Adversarial pre-deployment stress-testing and CI defense gate for autonomous AI agents.",
   "author": "Nick Altstein",
   "license": "MIT",
