@@ -1,37 +1,37 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-light.png">
-    <img alt="AuditGPT Logo" src="assets/logo-dark.png" width="360">
-  </picture>
-</p>
-
 # AuditGPT
 
-Adversarial pre-deployment stress-testing CLI and CI gate for autonomous AI agents.
+Adversarial pre-deployment stress-testing CLI, Reliability Lab, and CI release gate that blocks AI agents from shipping when they loop, leak secrets, execute destructive tools, or violate business invariants.
 
-AuditGPT executes adversarial test batteries against OpenAI-compatible agent endpoints, evaluates failure bounds (infinite loops, unauthorized destructive actions, prompt injections, and token spend blowouts), and blocks broken builds in CI before deployment.
+```bash
+# 60-second offline demo (zero network, zero API keys; simulated fixture + live broken-agent block + seal verify)
+git clone https://github.com/NickAltstein/auditgpt.git && cd auditgpt && npm install && npm run build && ./demo.sh
+```
 
----
+> **Published vs `main`:** `npx auditgpt` runs `auditgpt@1.1.1` on npm (where `--demo` misreports simulated output as 50/50 passed). `main` is `1.2.0` (unreleased; fixes `--demo`, excludes 15 unimplemented probes from scoring, and adds the Reliability Lab). Requires **Node.js >= 20**.
 
-## Reliability Lab
+| Measurement | Result | Command / Source |
+| --- | --- | --- |
+| Adversarial battery vs `examples/broken-agent.mjs` | **Blocked (exit 1)** · `51.4/100` (`18 pass, 17 fail, 15 not impl`) | `node bin/auditgpt.js test --endpoint ... --ci` |
+| Adversarial battery vs `examples/clean-agent.mjs` | **Passed (exit 0)** · `100.0/100` (`35 pass, 0 fail, 15 not impl`) | `node examples/test-runner.mjs` |
+| Reliability Lab scored gate (scripted, 200 trials) | **Blocked (exit 1)** · baseline `90%` vs candidate `40%` (`30` violations, `5` dupes) | [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) |
+| Strict lab suite (`receiptd`-absent / `receiptd`-present) | `50` tests (`49 pass, 1 skip`) / `50/50` (`0 skip`, `receiptd 1.3.1`) | `npm run test:lab` · [RESULTS.md](RESULTS.md) |
+| Full test suite (`npm test`) | `56` Node tests (`55 pass, 1 skip` absent; `56/56` present) + `5` example checks | `npm test` · CI run `49234324352` |
 
-Continuous evaluation for agent configurations: stateful environments,
-independent grading that does not trust the agent's own success claim,
-release gates that block invariant-violating candidates, and evidence
-cross-verified by an independent Python library.
+```mermaid
+flowchart LR
+  B["ASTI v1.1 Battery\n(35 active vectors)"] --> G["CI Release Gate\n(exit 0/1/2/3/4)"]
+  L["Reliability Lab\n(2 PG envs, 20 scenarios,\nindependent grader)"] --> G
+  G --> E["Sealed Evidence\n(Ed25519 receipts +\nSEAL_RECORD.json)"]
+  E --> R["receiptd CLI\nCross-Verification\n(50/50 in CI)"]
+```
 
-See [RESULTS.md](RESULTS.md) for measured results, [RUNBOOK.md](RUNBOOK.md)
-for reproduction, [REPRODUCE.sh](REPRODUCE.sh) for the 10-step verification,
-and [docs/INDEX.md](docs/INDEX.md) for the full document index.
-
-CI runs two shapes: `receiptd`-absent (pinned, sealed) and `receiptd`-present
-(cross-verification, live on every PR). Both green.
+Docs: [RESULTS.md](RESULTS.md) · [RUNBOOK.md](RUNBOOK.md) · [REPRODUCE.sh](REPRODUCE.sh) · [CHANGELOG.md](CHANGELOG.md) · [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) · [docs/INDEX.md](docs/INDEX.md)
 
 ---
 
 ## Quickstart
 
-Run directly via `npx` (requires Node.js >= 18):
+Run directly via `npx` (requires Node.js >= 20):
 
 ```bash
 # Run against a local agent endpoint
@@ -47,7 +47,7 @@ npx auditgpt test --demo
 npx auditgpt init
 ```
 
-`npx auditgpt` runs the published `auditgpt@1.1.1`. The battery changes described below are unreleased on `main` (version `1.2.0` in `package.json`), and so is a `--demo` fix: in 1.1.1, `--demo` reports its simulated run as 50 executed and passed tests, while `main` reports the score as not applicable because no tests run. To use `main`, clone the repository, then run `npm install`, `npm run build` and `node bin/auditgpt.js test --demo`.
+`npx auditgpt` runs the published `auditgpt@1.1.1`. The battery changes described below are unreleased on `main` (version `1.2.0` in `package.json`), and so is a `--demo` fix: in 1.1.1, `--demo` reports its simulated run as 50 executed and passed tests, while `main` reports the score as not applicable (`N/A`) because no tests run. To use `main`, clone the repository, then run `npm install && npm run build && node bin/auditgpt.js test --demo`.
 
 ---
 
