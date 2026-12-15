@@ -17,6 +17,14 @@ Both hashes are published full length. Verify with:
 
     node scripts/seal.mjs --verify
 
+## Human Attestation (Awaiting Owner Signature)
+
+> **What this attests:** I have independently reviewed the sealed Reliability Lab evidence at commit `a1a446b4b94c6ab659dc513263cc2884ba39224c` (`lab-results/run-20261213042718/`, `lab-results/negative-directions.json`, `lab-results/seal/suite-manifest.json`, and `lab-results/seal/flake-sweep.json`), confirmed `node scripts/seal.mjs --verify` matches all 9 files (`artifactHash = b8fa3ec38021eeea82b6769dc821414909f3a102012a80a35941ab29ae54ab5d`, `recordHash = a64e6bbfa4fc149c2b57dda354ad78314be1ad5c9e6b673891985169b7c6c3a3`), and verified that GitHub Actions (`lab` and `cross-verify`) and local reproduction (`bash ./REPRODUCE.sh`) reproduce the reported outcomes without weakening any gate or assertion.
+
+- **Owner:** Nick Altstein (`@NickAltstein`)
+- **Signature / GPG or GitHub Commit Verification:** _[PENDING OWNER SIGNATURE]_
+- **Date:** _[PENDING]_
+
 ## Owner actions (the agent cannot do these)
 
 1. Review the seal record and publish the human attestation from an account the agent does not control.
