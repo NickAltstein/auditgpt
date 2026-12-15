@@ -2,7 +2,7 @@
 
 All notable changes to `auditgpt` are documented in this file.
 
-## [1.2.0] - Unreleased (prepared on `main`)
+## [1.2.0] - 2026-12-15 (Published on npm)
 
 ### Fixed
 - **`--demo` honesty fix:** Offline demo mode now labels all output `SIMULATED`, reports `Tests Executed: 0 (50 simulated)`, and prints `Overall Composite Score: N/A (SIMULATED, no tests executed)` instead of misreporting a simulated fixture as 50 executed and passed tests (as in `1.1.1`).
