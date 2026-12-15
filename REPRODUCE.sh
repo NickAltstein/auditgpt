@@ -3,9 +3,9 @@ set -euo pipefail
 # REPRODUCE.sh — end-to-end reproduction of the sealed lab evidence.
 #
 # Run from the repository root: ./REPRODUCE.sh
-# Requires: Node >= 18, npm install + npm run build done, PostgreSQL 16
-# reachable in the pinned local shape (PG 16.x, user postgres, db
-# auditgpt_lab, port 5432), receiptd ABSENT (the measured local/CI shape).
+# Requires: Node >= 20, npm install + npm run build done, PostgreSQL >= 16
+# reachable in the pinned local shape (user postgres, db auditgpt_lab,
+# port 5432), receiptd ABSENT (the measured local/CI shape).
 #
 # Step 10 is the AUDITGPT_LAB_PGUSER unset fail-fast rehearsal: the strict
 # entry (test/lab/critical.mjs) must refuse to run any test when the PG
@@ -83,5 +83,4 @@ grep -q "FAIL-FAST (exit 9): AUDITGPT_LAB_PGUSER is unset" /tmp/reproduce-pguser
 echo "ok: failed fast with exit 9 before any test ran"
 
 printf '\nREPRODUCTION COMPLETE: all 10 steps passed.\n'
-printf 'Transport note: push, PR, CI runs, and attestation publication remain owner actions.\n'
-printf 'This round captured the exact push failure: lab-results/seal/PUSH_FAILURE_LOG.txt\n'
+printf 'Note: human attestation publication remains an owner action (see RESULTS_ATTESTATION.md).\n'

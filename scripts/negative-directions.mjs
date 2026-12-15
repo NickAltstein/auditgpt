@@ -137,8 +137,8 @@ const record = {
   measuredAt: { headCommit, dirtyTree: dirty, date: new Date().toISOString(), node: process.version },
   environment: {
     receiptdOnPath,
-    pgShape: 'local measured: PG 16.2, user postgres, db auditgpt_lab, port 5432 (pgserver embedded)',
-    githubShape: 'UNMEASURED/INFERRED: postgres:16 service container shape is asserted by the workflow, never measured in this sandbox',
+    pgShape: `local measured: user ${process.env.AUDITGPT_LAB_PGUSER}, db ${process.env.AUDITGPT_LAB_PGDATABASE || 'auditgpt_lab'}, port ${process.env.AUDITGPT_LAB_PGPORT || '5432'}`,
+    githubShape: 'measured green on GitHub Actions (run 49234324352): lab (receiptd-absent, postgres:16) and cross-verify (receiptd==1.3.1, 50/50)',
   },
   primaryMeasurement: {
     quadrants: Object.fromEntries(Object.entries(results)

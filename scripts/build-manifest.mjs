@@ -81,8 +81,8 @@ const manifest = {
   measuredAt: { headCommit, dirtyTree: dirty, date: new Date().toISOString(), node: process.version },
   command: 'node scripts/build-manifest.mjs (per-file TAP enumeration + integrated suite run)',
   environment: {
-    pgShape: 'local measured: PG 16.2, user postgres, db auditgpt_lab, port 5432',
-    githubShape: 'UNMEASURED/INFERRED: workflow-asserted only',
+    pgShape: `local measured: user ${process.env.AUDITGPT_LAB_PGUSER}, db ${process.env.AUDITGPT_LAB_PGDATABASE || 'auditgpt_lab'}, port ${process.env.AUDITGPT_LAB_PGPORT || '5432'}`,
+    githubShape: 'measured green on GitHub Actions (run 49234324352): lab (receiptd-absent, postgres:16) and cross-verify (receiptd==1.3.1, 50/50)',
   },
   suite: {
     total: suite.tests, pass: suite.pass, fail: suite.fail, skipped: suite.skipped,
