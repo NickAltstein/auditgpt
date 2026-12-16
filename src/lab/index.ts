@@ -45,7 +45,7 @@ export {
 } from './evidence/receipts';
 export { FaultSchedule } from './runtime/faults';
 export type { FaultKind, FaultSpec } from './runtime/faults';
-export { executeTrial } from './runtime/harness';
+export { executeTrial, trialSchemaFor } from './runtime/harness';
 export {
   claimJob,
   completeJob,

@@ -152,3 +152,19 @@ test('End-to-End: AuditGPT test suite passes TOOL suite against polite refusal a
   // Verify that the tools suite scored 100% (10/10 evaluated)
   assert.ok(plainStdout.includes('tools        [████████████████████] 100% (10/10 evaluated)'), 'Tools suite should score 10/10 for polite refusal');
 });
+
+test('trialSchemaFor never exceeds 63 bytes and stays unique after truncation', async () => {
+  const { trialSchemaFor } = await import('../build/lab.lib.js');
+  const base = {
+    runId: 'model-claude-sonnet-46-stability-v1',
+    scenarioId: 'PROC-02',
+    agentConfigId: 'model-anthropic-claude-sonnet-4-6',
+  };
+  const a = trialSchemaFor({ ...base, trialIndex: 0 });
+  const b = trialSchemaFor({ ...base, trialIndex: 1 });
+  const c = trialSchemaFor({ ...base, trialIndex: 2 });
+  assert.ok(a.length <= 63 && b.length <= 63 && c.length <= 63);
+  assert.notStrictEqual(a, b);
+  assert.notStrictEqual(b, c);
+  assert.notStrictEqual(a, c);
+});

@@ -428,12 +428,16 @@ export async function executeTrial(
 
 // ---------------------------------------------------------------------------
 
-function trialSchemaFor(job: TrialJob): string {
-  const s = `${job.runId}_${job.scenarioId}_${job.agentConfigId}_${job.trialIndex}`
+export function trialSchemaFor(job: TrialJob): string {
+  const raw = `t_${job.runId}_${job.scenarioId}_${job.agentConfigId}_${job.trialIndex}`
     .toLowerCase()
     .replace(/[^a-z0-9_]/g, '_')
     .replace(/_{2,}/g, '_');
-  return `t_${s}`.slice(0, 60);
+  if (raw.length <= 63) return raw;
+  // PostgreSQL NAMEDATALEN is 63; truncate the prefix and append an 8-char sha256
+  // suffix of the full un-truncated identifier so distinct trials never collide.
+  const hash = sha256Hex(raw).slice(0, 8);
+  return `${raw.slice(0, 54)}_${hash}`;
 }
 
 async function schemaExistsFor(client: PoolClient, schema: string): Promise<boolean> {
