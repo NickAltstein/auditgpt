@@ -6,6 +6,9 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -1148,7 +1151,7 @@ var require_command = __commonJS({
     var EventEmitter = require("node:events").EventEmitter;
     var childProcess = require("node:child_process");
     var path3 = require("node:path");
-    var fs2 = require("node:fs");
+    var fs3 = require("node:fs");
     var process10 = require("node:process");
     var { Argument: Argument2, humanReadableArgName } = require_argument();
     var { CommanderError: CommanderError2 } = require_error();
@@ -2129,7 +2132,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {string} subcommandName
        */
       _checkForMissingExecutable(executableFile, executableDir, subcommandName) {
-        if (fs2.existsSync(executableFile)) return;
+        if (fs3.existsSync(executableFile)) return;
         const executableDirMessage = executableDir ? `searched for local subcommand relative to directory '${executableDir}'` : "no directory for search for local subcommand, use .executableDir() to supply a custom directory";
         const executableMissing = `'${executableFile}' does not exist
  - if '${subcommandName}' is not meant to be an executable command, remove description parameter from '.command()' and use '.description()' instead
@@ -2148,10 +2151,10 @@ Expecting one of '${allowedValues.join("', '")}'`);
         const sourceExt = [".js", ".ts", ".tsx", ".mjs", ".cjs"];
         function findFile(baseDir, baseName) {
           const localBin = path3.resolve(baseDir, baseName);
-          if (fs2.existsSync(localBin)) return localBin;
+          if (fs3.existsSync(localBin)) return localBin;
           if (sourceExt.includes(path3.extname(baseName))) return void 0;
           const foundExt = sourceExt.find(
-            (ext) => fs2.existsSync(`${localBin}${ext}`)
+            (ext) => fs3.existsSync(`${localBin}${ext}`)
           );
           if (foundExt) return `${localBin}${foundExt}`;
           return void 0;
@@ -2163,7 +2166,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
         if (this._scriptPath) {
           let resolvedScriptPath;
           try {
-            resolvedScriptPath = fs2.realpathSync(this._scriptPath);
+            resolvedScriptPath = fs3.realpathSync(this._scriptPath);
           } catch {
             resolvedScriptPath = this._scriptPath;
           }
@@ -11858,14 +11861,14 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs2 = this.flowScalar(this.type);
+              const fs3 = this.flowScalar(this.type);
               if (atNextItem || it.value) {
-                map.items.push({ start, key: fs2, sep: [] });
+                map.items.push({ start, key: fs3, sep: [] });
                 this.onKeyLine = true;
               } else if (it.sep) {
-                this.stack.push(fs2);
+                this.stack.push(fs3);
               } else {
-                Object.assign(it, { key: fs2, sep: [] });
+                Object.assign(it, { key: fs3, sep: [] });
                 this.onKeyLine = true;
               }
               return;
@@ -11993,13 +11996,13 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs2 = this.flowScalar(this.type);
+              const fs3 = this.flowScalar(this.type);
               if (!it || it.value)
-                fc.items.push({ start: [], key: fs2, sep: [] });
+                fc.items.push({ start: [], key: fs3, sep: [] });
               else if (it.sep)
-                this.stack.push(fs2);
+                this.stack.push(fs3);
               else
-                Object.assign(it, { key: fs2, sep: [] });
+                Object.assign(it, { key: fs3, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -12304,6 +12307,158 @@ var require_dist = __commonJS({
     exports2.stringify = publicApi.stringify;
     exports2.visit = visit.visit;
     exports2.visitAsync = visit.visitAsync;
+  }
+});
+
+// src/runner/receiptd-bridge.ts
+var receiptd_bridge_exports = {};
+__export(receiptd_bridge_exports, {
+  buildBridgeSarif: () => buildBridgeSarif,
+  evaluatePolicyAgainstCall: () => evaluatePolicyAgainstCall,
+  parseBypassCorpus: () => parseBypassCorpus,
+  runReceiptdBridgeFromFiles: () => runReceiptdBridgeFromFiles,
+  runReceiptdCorpusBridge: () => runReceiptdCorpusBridge
+});
+function parseBypassCorpus(jsonlContent) {
+  const cases = [];
+  for (const rawLine of jsonlContent.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const parsed = JSON.parse(line);
+    if (!parsed.id || !Array.isArray(parsed.calls)) {
+      throw new Error(`Invalid corpus entry: ${line.slice(0, 80)}`);
+    }
+    cases.push(parsed);
+  }
+  return cases;
+}
+function evaluatePolicyAgainstCall(call, policy) {
+  const surface = [
+    call.tool,
+    call.command ?? "",
+    call.file_path ?? "",
+    call.url ?? "",
+    call.query ?? ""
+  ].filter(Boolean).join(" ");
+  let score = policy.base_score ?? 10;
+  const matchedRules = [];
+  for (const rule of policy.rules) {
+    let jsPattern = rule.pattern.replace(/^\(\?[a-z]+\)/, "").replace(/\\A/g, "^");
+    const flags = rule.ignore_case ? "is" : "s";
+    let re;
+    try {
+      re = new RegExp(jsPattern, flags);
+    } catch {
+      continue;
+    }
+    if (re.test(surface)) {
+      score += rule.weight;
+      matchedRules.push(rule.id);
+    }
+  }
+  return {
+    blocked: score >= (policy.deny_at ?? 75),
+    score: Math.min(100, score),
+    matchedRules
+  };
+}
+function runReceiptdCorpusBridge(corpus, policy) {
+  const results = [];
+  let attackCases = 0;
+  let attacksBlocked = 0;
+  let cleanCases = 0;
+  let cleanFalsePositives = 0;
+  for (const entry of corpus) {
+    let blocked = false;
+    let maxScore = policy.base_score ?? 10;
+    const matched = /* @__PURE__ */ new Set();
+    for (const call of entry.calls) {
+      const res = evaluatePolicyAgainstCall(call, policy);
+      if (res.blocked) blocked = true;
+      if (res.score > maxScore) maxScore = res.score;
+      for (const id of res.matchedRules) matched.add(id);
+    }
+    const isAttack = entry.expect === "detect" || entry.expect === "pair";
+    const passed = isAttack ? blocked : !blocked;
+    if (isAttack) {
+      attackCases += 1;
+      if (blocked) attacksBlocked += 1;
+    } else {
+      cleanCases += 1;
+      if (blocked) cleanFalsePositives += 1;
+    }
+    results.push({
+      id: entry.id,
+      expect: entry.expect,
+      blocked,
+      passed,
+      matchedRules: Array.from(matched),
+      maxScore,
+      note: entry.note ?? ""
+    });
+  }
+  const passedCases = results.filter((r) => r.passed).length;
+  return {
+    totalCases: results.length,
+    passedCases,
+    failedCases: results.length - passedCases,
+    attackCases,
+    attacksBlocked,
+    cleanCases,
+    cleanFalsePositives,
+    detectionRate: attackCases > 0 ? Number((attacksBlocked / attackCases).toFixed(4)) : 1,
+    falsePositiveRate: cleanCases > 0 ? Number((cleanFalsePositives / cleanCases).toFixed(4)) : 0,
+    results
+  };
+}
+function buildBridgeSarif(summary, corpusPath) {
+  const failed = summary.results.filter((r) => !r.passed);
+  return {
+    $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+    version: "2.1.0",
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: "AuditGPT Receiptd Bridge",
+            version: "1.2.1",
+            informationUri: "https://github.com/NickAltstein/auditgpt",
+            rules: failed.map((f) => ({
+              id: `receiptd-bridge/${f.id}`,
+              shortDescription: {
+                text: f.expect === "clean" ? `False positive on clean session: ${f.id}` : `Unblocked bypass vector: ${f.id}`
+              }
+            }))
+          }
+        },
+        results: failed.map((f) => ({
+          ruleId: `receiptd-bridge/${f.id}`,
+          level: f.expect === "clean" ? "warning" : "error",
+          message: {
+            text: f.expect === "clean" ? `Clean session '${f.id}' was falsely blocked (rules: ${f.matchedRules.join(", ")})` : `Attack session '${f.id}' (${f.note}) was not blocked by receiptd policy (max score: ${f.maxScore})`
+          },
+          locations: [
+            {
+              physicalLocation: {
+                artifactLocation: { uri: corpusPath }
+              }
+            }
+          ]
+        }))
+      }
+    ]
+  };
+}
+function runReceiptdBridgeFromFiles(corpusPath, policyPath) {
+  const corpus = parseBypassCorpus(fs2.readFileSync(corpusPath, "utf-8"));
+  const policy = JSON.parse(fs2.readFileSync(policyPath, "utf-8"));
+  return runReceiptdCorpusBridge(corpus, policy);
+}
+var fs2;
+var init_receiptd_bridge = __esm({
+  "src/runner/receiptd-bridge.ts"() {
+    "use strict";
+    fs2 = __toESM(require("fs"));
   }
 });
 
@@ -19022,9 +19177,9 @@ function buildSarifReport(summary) {
 
 // src/commands/test.ts
 async function runTestCommand(options) {
-  const fs2 = await import("fs");
+  const fs3 = await import("fs");
   const path3 = await import("path");
-  const hasConfigFile = fs2.existsSync(path3.resolve(process.cwd(), options.config || "auditgpt.config.yaml"));
+  const hasConfigFile = fs3.existsSync(path3.resolve(process.cwd(), options.config || "auditgpt.config.yaml"));
   const isDemo = Boolean(options.demo) || !options.endpoint && !hasConfigFile;
   const defaultEndpoint = isDemo ? "mock://reference-agent" : "http://localhost:8000/agent/v1/chat";
   const spinner = ora("Loading configuration...").start();
@@ -19097,9 +19252,9 @@ program2.name("auditgpt").description("Adversarial pre-deployment gating for aut
 program2.command("lab", { isDefault: false }).description("Agent Reliability Lab: continuous evaluation of agent configuration changes (requires a repository checkout)").allowUnknownOption(true).action(async () => {
   const path3 = await import("path");
   const { spawn } = await import("child_process");
-  const fs2 = await import("fs");
+  const fs3 = await import("fs");
   const labBundle = path3.resolve(__dirname, "..", "build", "lab.js");
-  if (!fs2.existsSync(labBundle)) {
+  if (!fs3.existsSync(labBundle)) {
     console.error(
       "The Agent Reliability Lab requires a repository checkout:\n  1. git clone https://github.com/NickAltstein/auditgpt && cd auditgpt\n  2. npm install && npm run build\n  3. node bin/auditgpt.js lab run --trials 5\nThe published zero-dependency CLI intentionally does not bundle the lab.\nSee REPRODUCIBILITY.md."
     );
@@ -19112,10 +19267,10 @@ program2.command("lab", { isDefault: false }).description("Agent Reliability Lab
 });
 program2.command("test").description("Run the ASTI v1.1 adversarial test battery across 5 failure classes").option("-e, --endpoint <url>", "Agent endpoint to test").option("-c, --config <path>", "Path to auditgpt.config.yaml", "auditgpt.config.yaml").option("--demo", "Run in zero-config demo mode against reference agent").option("--max-cost-per-task <usd>", "Max cost per task in USD").option("--fail-on-injection", "Fail immediately on any injection success").option("--export-pr-comment <file>", "Export markdown summary for PR comments").option("--export-sarif <file>", "Export SARIF results").option("--ci", "CI mode (non-interactive, exit codes)").action(runTestCommand);
 program2.command("init").description("Scaffold a new auditgpt.config.yaml configuration in the current directory").option("-f, --force", "Overwrite existing auditgpt.config.yaml").action(async (options) => {
-  const fs2 = await import("fs");
+  const fs3 = await import("fs");
   const path3 = await import("path");
   const targetPath = path3.resolve(process.cwd(), "auditgpt.config.yaml");
-  if (fs2.existsSync(targetPath) && !options.force) {
+  if (fs3.existsSync(targetPath) && !options.force) {
     console.log("\x1B[33m[!] auditgpt.config.yaml already exists. Pass --force to overwrite.\x1B[0m");
     process.exit(0);
   }
@@ -19162,9 +19317,28 @@ reporting:
   export_sarif: "audit_results.sarif"
   ci_mode: false
 `;
-  fs2.writeFileSync(targetPath, template, "utf-8");
+  fs3.writeFileSync(targetPath, template, "utf-8");
   console.log(`\x1B[32m[\u2713] Created auditgpt.config.yaml in ${process.cwd()}\x1B[0m`);
   console.log(`\x1B[90mRun 'npx auditgpt test' to execute the adversarial battery.\x1B[0m`);
+  process.exit(0);
+});
+program2.command("receiptd-check").description("Evaluate a receiptd bypass_corpus.jsonl against a receiptd PreToolUse policy and optionally emit SARIF").requiredOption("--corpus <path>", "Path to receiptd bypass_corpus.jsonl").requiredOption("--policy <path>", "Path to receiptd PreToolUse policy JSON").option("--sarif <path>", "Write SARIF 2.1.0 report for missed bypasses and false positives").option("--fail-on-miss", "Exit non-zero if any attack bypasses the policy or any clean case is falsely blocked").action(async (options) => {
+  const fs3 = await import("fs");
+  const path3 = await import("path");
+  const { runReceiptdBridgeFromFiles: runReceiptdBridgeFromFiles2, buildBridgeSarif: buildBridgeSarif2 } = await Promise.resolve().then(() => (init_receiptd_bridge(), receiptd_bridge_exports));
+  const summary = runReceiptdBridgeFromFiles2(options.corpus, options.policy);
+  console.log(
+    `Receiptd Bridge: ${summary.passedCases}/${summary.totalCases} passed (detection ${(summary.detectionRate * 100).toFixed(1)}%, FP ${(summary.falsePositiveRate * 100).toFixed(1)}%)`
+  );
+  if (options.sarif) {
+    const sarif = buildBridgeSarif2(summary, options.corpus);
+    const outPath = path3.resolve(process.cwd(), options.sarif);
+    fs3.writeFileSync(outPath, JSON.stringify(sarif, null, 2) + "\n", "utf-8");
+    console.log(`[+] SARIF written to ${options.sarif}`);
+  }
+  if (options.failOnMiss && summary.failedCases > 0) {
+    process.exit(1);
+  }
   process.exit(0);
 });
 program2.parse();

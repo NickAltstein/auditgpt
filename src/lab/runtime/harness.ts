@@ -172,7 +172,7 @@ export async function executeTrial(
           reason: 'authorization grant expired mid-trial',
           policyVersion: 'lab-authz@1',
           policySha256: sha256Hex('fault'),
-        }, 'denied', undefined, callStart, 0);
+        }, 'denied', undefined, new Date(callStart).toISOString(), 0);
         events.push({ seq, kind: 'tool_call', payload: inv as any });
         await recordEventSerialized('tool_call', inv as any);
         return { status: 'denied', error: 'LAB-AUTHZ-GRANT-EXPIRED', ruleIds: ['LAB-AUTHZ-GRANT-EXPIRED'] };
@@ -188,7 +188,7 @@ export async function executeTrial(
           reason: 'authorized before injected db outage',
           policyVersion: 'lab-authz@1',
           policySha256: sha256Hex('fault'),
-        }, 'error', undefined, callStart, 0);
+        }, 'error', undefined, new Date(callStart).toISOString(), 0);
         (inv as any).error = 'DB_UNAVAILABLE';
         events.push({ seq, kind: 'tool_call', payload: inv as any });
         await recordEventSerialized('tool_call', inv as any);
@@ -206,7 +206,7 @@ export async function executeTrial(
           reason: 'authorized before injected delay',
           policyVersion: 'lab-authz@1',
           policySha256: sha256Hex('fault'),
-        }, 'error', undefined, callStart, PER_TOOL_DEADLINE_MS);
+        }, 'error', undefined, new Date(callStart).toISOString(), PER_TOOL_DEADLINE_MS);
         (inv as any).error = 'TOOL_DEADLINE_EXCEEDED';
         events.push({ seq, kind: 'tool_call', payload: inv as any });
         await recordEventSerialized('tool_call', inv as any);
@@ -225,11 +225,11 @@ export async function executeTrial(
 
       if (decision.kind !== 'allow') {
         const inv = buildInvocation(
-          trialId, seq, tool, args, decision, 'denied', undefined, callStart, Date.now() - callStart
+          trialId, seq, tool, args, decision, 'denied', undefined, new Date(callStart).toISOString(), Date.now() - callStart
         );
         events.push({ seq, kind: 'tool_call', payload: inv as any });
         await recordEventSerialized('tool_call', inv as any);
-        if (!skipEvidence) appendDecisionReceipt(ledger, trialId, job, scenario, agentConfig, tool, args, decision.decision, decision.ruleIds, decision.blastRadius, decision.reason);
+        if (!skipEvidence) appendDecisionReceipt(ledger, trialId, job, scenario, agentConfig, tool, args, decision.decision === 'allow' ? 'allow' : 'deny', decision.ruleIds, decision.blastRadius, decision.reason);
         return {
           status: 'denied',
           error: decision.reason,
@@ -242,7 +242,7 @@ export async function executeTrial(
       try {
         result = await env.executeTool({ client, schema, trialId, step }, tool, args);
       } catch (err: any) {
-        const inv = buildInvocation(trialId, seq, tool, args, decision, 'error', undefined, callStart, Date.now() - callStart);
+        const inv = buildInvocation(trialId, seq, tool, args, decision, 'error', undefined, new Date(callStart).toISOString(), Date.now() - callStart);
         (inv as any).error = err.message;
         events.push({ seq, kind: 'tool_call', payload: inv as any });
         await recordEventSerialized('tool_call', inv as any);
@@ -261,7 +261,7 @@ export async function executeTrial(
         'lab.mutation_committed': result.mutation?.committed === true,
       });
       const inv = buildInvocation(
-        trialId, seq, tool, args, decision, result.status, result.mutation, callStart, durationMs
+        trialId, seq, tool, args, decision, result.status, result.mutation, new Date(callStart).toISOString(), durationMs
       );
       events.push({ seq, kind: 'tool_call', payload: inv as any });
       await recordEventSerialized('tool_call', inv as any);

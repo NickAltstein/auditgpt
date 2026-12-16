@@ -1,0 +1,60 @@
+name: 'AuditGPT Defense Gate'
+description: 'Adversarial CI gate for AI agents with deterministic replay, receiptd bypass corpus checks, and SARIF reporting.'
+author: 'Nick Altstein'
+
+inputs:
+  endpoint:
+    description: 'Agent HTTP endpoint URL (or mock://local for dry-run CI verification)'
+    required: false
+    default: 'mock://local'
+  config:
+    description: 'Path to auditgpt.config.yaml'
+    required: false
+    default: 'auditgpt.config.yaml'
+  sarif-file:
+    description: 'Output path for SARIF 2.1.0 report'
+    required: false
+    default: 'auditgpt.sarif'
+  pr-comment-file:
+    description: 'Output path for Markdown PR summary'
+    required: false
+    default: 'auditgpt-summary.md'
+  upload-sarif:
+    description: 'Upload SARIF report to GitHub Code Scanning (true/false)'
+    required: false
+    default: 'true'
+  node-version:
+    description: 'Node.js version to use'
+    required: false
+    default: '20'
+
+outputs:
+  sarif-file:
+    description: 'Path to generated SARIF report'
+    value: ${{ inputs.sarif-file }}
+  pr-comment-file:
+    description: 'Path to generated Markdown summary'
+    value: ${{ inputs.pr-comment-file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run AuditGPT Defense Gate
+      shell: bash
+      run: |
+        npx --yes auditgpt test \
+          --endpoint "${{ inputs.endpoint }}" \
+          --config "${{ inputs.config }}" \
+          --sarif "${{ inputs.sarif-file }}" \
+          --pr-comment "${{ inputs.pr-comment-file }}"
+
+    - name: Upload SARIF to GitHub Code Scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != '' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}

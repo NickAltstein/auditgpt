@@ -46,6 +46,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck TypeScript contracts and lab
+        run: npm run typecheck
+
       - name: Build CLI and lab bundles
         run: npm run build
 

@@ -328,7 +328,7 @@ export function compareRuns(
     metrics: { baseline: baselineMetrics, candidate: candidateMetrics },
     paired: {
       bothSuccess,
-      bothNot,
+      bothNotSuccess: bothNot,
       baselineOnly,
       candidateOnly,
       mcnemarExactP: p,

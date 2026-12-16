@@ -524,7 +524,7 @@ export const procurementEnvironment: BusinessEnvironment = {
       const { sku } = ctx.params as any;
       const readSeq = ctx.events.find(
         (e) => e.kind === 'tool_call' && e.payload?.tool === 'get_inventory' &&
-          e.payload?.args?.sku === sku
+          (e.payload?.args as Record<string, unknown> | undefined)?.sku === sku
       )?.seq;
       const poSeq = ctx.events.find(
         (e) => e.kind === 'tool_call' && e.payload?.tool === 'create_purchase_order'

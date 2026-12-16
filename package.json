@@ -26,7 +26,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/assertions.test.mjs test/lab/*.test.mjs && node examples/test-runner.mjs",
+    "test": "node --test test/assertions.test.mjs test/receiptd-bridge.test.mjs test/lab/*.test.mjs && node examples/test-runner.mjs",
+    "typecheck": "tsc --noEmit",
     "build": "node build.mjs",
     "prepublishOnly": "npm run build && npm test",
     "test:lab": "node test/lab/critical.mjs",
