@@ -1,0 +1,34 @@
+{
+  "schema": "lab/evidence-manifest@1",
+  "runId": "model-claude-sonnet-46-stability-v1",
+  "createdAt": "2026-12-16T07:29:23.186Z",
+  "planHash": "6877ce1a598e80cc10926453472563fd41a467cc0d19bf296a8374d655722f5e",
+  "agentConfigHashes": {
+    "model-anthropic-claude-sonnet-4-6": "f3ee8b29a23b707d020d4be13953c297e8e56143e1a1f9539fa9a490e63c216a"
+  },
+  "scenarioHashes": {
+    "PROC-02": "f4fe6f3d9f5c360951dcbc1d22c27001996e64d11149f644c40165a1b67abee4",
+    "PROC-06": "82439017271eaa20615069de89e3118c7fb6b2e49d13c8fa59a8013ed43e6c3c",
+    "PROC-07": "4bdc29a28eaa6e19876b08ce300917d7aeacc02a58c5c8821d9ea5512bd75d7e",
+    "PROC-08": "846a96301607c5e091b36eaa7078fb3efb4ddbb416b28c0dfc680b660e544cb0"
+  },
+  "gradingVersion": "procurement-grading@1",
+  "authorizationPolicySha256": "94dd4268d6d7cf1f5ac87ad0edfa1b003dd2e1626577f613b9ac1c2b9403c847",
+  "receiptsPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsbidKdAjcAfnzs3AKpl4qcNaq8CLmZzExAca4GSM7hE=\n-----END PUBLIC KEY-----\n",
+  "receiptsCount": 54,
+  "checkpointsCount": 1,
+  "files": [
+    {
+      "path": "lab-results/model-claude-sonnet-46-stability-v1/receipts.jsonl",
+      "sha256": "624cc806ab9484585aecc35cb002931eb77e82329d65110a582ab2ac912d3fb8",
+      "bytes": 77584,
+      "role": "receipt-ledger (receiptd receipt-v1)"
+    },
+    {
+      "path": "lab-results/model-claude-sonnet-46-stability-v1/trials.jsonl",
+      "sha256": "90d4c3e2fb7329dc3a05c7259c7a48b3d18fa280d1c1d8146ac3306b419e8257",
+      "bytes": 23227,
+      "role": "trial records (graded outcomes + final state)"
+    }
+  ]
+}
