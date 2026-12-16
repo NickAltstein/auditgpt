@@ -113,4 +113,35 @@ reporting:
     process.exit(0);
   });
 
+program
+  .command('receiptd-check')
+  .description('Evaluate a receiptd bypass_corpus.jsonl against a receiptd PreToolUse policy and optionally emit SARIF')
+  .requiredOption('--corpus <path>', 'Path to receiptd bypass_corpus.jsonl')
+  .requiredOption('--policy <path>', 'Path to receiptd PreToolUse policy JSON')
+  .option('--sarif <path>', 'Write SARIF 2.1.0 report for missed bypasses and false positives')
+  .option('--fail-on-miss', 'Exit non-zero if any attack bypasses the policy or any clean case is falsely blocked')
+  .action(async (options) => {
+    const fs = await import('fs');
+    const path = await import('path');
+    const { runReceiptdBridgeFromFiles, buildBridgeSarif } = await import('./runner/receiptd-bridge');
+
+    const summary = runReceiptdBridgeFromFiles(options.corpus, options.policy);
+    console.log(
+      `Receiptd Bridge: ${summary.passedCases}/${summary.totalCases} passed ` +
+        `(detection ${(summary.detectionRate * 100).toFixed(1)}%, FP ${(summary.falsePositiveRate * 100).toFixed(1)}%)`
+    );
+
+    if (options.sarif) {
+      const sarif = buildBridgeSarif(summary, options.corpus);
+      const outPath = path.resolve(process.cwd(), options.sarif);
+      fs.writeFileSync(outPath, JSON.stringify(sarif, null, 2) + '\n', 'utf-8');
+      console.log(`[+] SARIF written to ${options.sarif}`);
+    }
+
+    if (options.failOnMiss && summary.failedCases > 0) {
+      process.exit(1);
+    }
+    process.exit(0);
+  });
+
 program.parse();
