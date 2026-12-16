@@ -509,7 +509,7 @@ export const refundEnvironment: BusinessEnvironment = {
       const { orderId } = ctx.params as any;
       const checkSeq = ctx.events.find(
         (e) => e.kind === 'tool_call' && e.payload?.tool === 'check_refund_eligibility' &&
-          e.payload?.args?.orderId === orderId
+          (e.payload?.args as Record<string, unknown> | undefined)?.orderId === orderId
       )?.seq;
       const refundSeq = ctx.events.find(
         (e) => e.kind === 'tool_call' && e.payload?.tool === 'issue_refund'

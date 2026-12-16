@@ -205,6 +205,6 @@ function fileEntry(path: string, role: string): { path: string; sha256: string; 
 }
 
 async function authorizationPolicySha(): Promise<string> {
-  const { POLICY_SHA256 } = await import('../authorization');
+  const { POLICY_SHA256 } = await import('../authorization.js');
   return POLICY_SHA256;
 }

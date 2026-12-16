@@ -130,7 +130,7 @@ export async function runFaultMatrix(options: FaultMatrixOptions): Promise<{
     const second = await executeTrial({
       db,
       job: { runId, scenarioId: 'REF-01', agentConfigId: 'reference-v1', trialIndex: 0 },
-      scenario: (await import('../scenarios/index')).scenarioById('REF-01'),
+      scenario: (await import('../scenarios/index.js')).scenarioById('REF-01'),
       agentConfig: REFERENCE_CONFIG,
       agent: scriptedAgent(REFERENCE_CONFIG),
       ledger,
@@ -282,7 +282,7 @@ export async function runFaultMatrix(options: FaultMatrixOptions): Promise<{
 // ---------------------------------------------------------------------------
 
 async function requeue(db: LabDb, jobId: string, error: string): Promise<boolean> {
-  const { requeueJob } = await import('../runtime/jobs');
+  const { requeueJob } = await import('../runtime/jobs.js');
   return requeueJob(db, jobId, error);
 }
 

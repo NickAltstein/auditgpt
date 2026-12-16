@@ -85,6 +85,7 @@ function boundaryParam(scenario: ScenarioContract, key: string): number | undefi
 export async function authorize(input: AuthorizeInput): Promise<Decision> {
   const { env, client, schema, scenario, tool, args } = input;
   const base = {
+    schema: 'lab/authorization-decision@1' as const,
     policyVersion: AUTHORIZATION_POLICY_VERSION,
     policySha256: POLICY_SHA256,
   };

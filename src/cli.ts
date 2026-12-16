@@ -123,7 +123,7 @@ program
   .action(async (options) => {
     const fs = await import('fs');
     const path = await import('path');
-    const { runReceiptdBridgeFromFiles, buildBridgeSarif } = await import('./runner/receiptd-bridge');
+    const { runReceiptdBridgeFromFiles, buildBridgeSarif } = await import('./runner/receiptd-bridge.js');
 
     const summary = runReceiptdBridgeFromFiles(options.corpus, options.policy);
     console.log(

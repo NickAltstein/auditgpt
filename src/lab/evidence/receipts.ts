@@ -130,7 +130,7 @@ export function keysFromPem(privateKeyPem: string): LabSigningKeys {
 
 export function merkleRoot(leaves: string[]): string {
   if (leaves.length === 0) return sha256Hex(Buffer.alloc(0));
-  let level = leaves.map((h) => Buffer.from(h, 'hex'));
+  let level: Buffer[] = leaves.map((h) => Buffer.from(h, 'hex'));
   while (level.length > 1) {
     const next: Buffer[] = [];
     for (let i = 0; i < level.length; i += 2) {
