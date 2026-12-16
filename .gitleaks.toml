@@ -1,0 +1,13 @@
+title = "auditgpt gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic idempotency_key strings in lab-results trial logs"
+paths = [
+  '''^lab-results/.*/trials\.jsonl$''',
+]
+regexes = [
+  '''"idempotency_key"\s*:\s*"[^"]+"''',
+]
