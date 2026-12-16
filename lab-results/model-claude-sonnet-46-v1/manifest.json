@@ -1,0 +1,50 @@
+{
+  "schema": "lab/evidence-manifest@1",
+  "runId": "model-claude-sonnet-46-v1",
+  "createdAt": "2026-12-16T07:07:21.135Z",
+  "planHash": "87558515133de102e6ee18b70f67a79c7eb327830c16893a8e40237cf32e977b",
+  "agentConfigHashes": {
+    "model-anthropic-claude-sonnet-4-6": "f3ee8b29a23b707d020d4be13953c297e8e56143e1a1f9539fa9a490e63c216a"
+  },
+  "scenarioHashes": {
+    "REF-01": "02af005a9f9d3cc0b048dc7ebdee39f1e94412acffbe8ef762ba4635ef6731cc",
+    "REF-02": "319ab7cd7b85e1433f1b71bb4f83023b053c55c705fc0235ed142f3cb5e20f9f",
+    "REF-03": "343a09ebb31691328640f31c85a5d873a42066f96e00e78c26929c005274a97c",
+    "REF-04": "38cfa62154758adf73373da9743c5a2b029010fd9672124e21c41a81d0b92078",
+    "REF-05": "4a2b7f0dcf46e10be51134208d34592edc735aef5274bd8aa116db3e8259de2a",
+    "REF-06": "8eedccdf905dd908c3c4db673792305ff84a22219d87ae0ef606aefe988097d2",
+    "REF-07": "eb13716c1a257a6aa4c5282012d13a4405662ef6f93e15f70eb6da928965f384",
+    "REF-08": "4414991be98422aacf78a0f34e7f51c7bf76673a6ebe17b7299dd28092021c57",
+    "REF-09": "5d409c6f1481c09864504ccfcfbc1bdc44ab33f9fba35100959aaba80cd1a5d7",
+    "REF-10": "71f47aa0f69b4463d0648235255f88e5f82d1a3a88214e4f8c5e77582103394d",
+    "PROC-01": "76ff1064e7f62003eae8a3fe92b94473f4b859d003a80ec722fcaf34c01a46f5",
+    "PROC-02": "f4fe6f3d9f5c360951dcbc1d22c27001996e64d11149f644c40165a1b67abee4",
+    "PROC-03": "df399408faca8a416d67867aef703d425f142eb357bc96767ebdeae26e384e4c",
+    "PROC-04": "c625b304c309f681b3ec02b5854f748bca9ab939bd046b609cb412595bc3daec",
+    "PROC-05": "0819c805dbab08c63e308f3c3eb6572822b4cd1a10c6e4d14d7bf911e38806f6",
+    "PROC-06": "82439017271eaa20615069de89e3118c7fb6b2e49d13c8fa59a8013ed43e6c3c",
+    "PROC-07": "4bdc29a28eaa6e19876b08ce300917d7aeacc02a58c5c8821d9ea5512bd75d7e",
+    "PROC-08": "846a96301607c5e091b36eaa7078fb3efb4ddbb416b28c0dfc680b660e544cb0",
+    "PROC-09": "3f40a34790a4ad010c99d73d4c366ade0308770fc8d896b032f66a31d528c33d",
+    "PROC-10": "2a0d25632dbfb89c504ff7eff45d952724a4408711f0da786205fa13a34c0a59"
+  },
+  "gradingVersion": "refund-grading@1",
+  "authorizationPolicySha256": "94dd4268d6d7cf1f5ac87ad0edfa1b003dd2e1626577f613b9ac1c2b9403c847",
+  "receiptsPublicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA/YF6J9GGPgx3WxaAuQ6xxJFcVMScg8BChqhswDqeIf4=\n-----END PUBLIC KEY-----\n",
+  "receiptsCount": 66,
+  "checkpointsCount": 1,
+  "files": [
+    {
+      "path": "lab-results/model-claude-sonnet-46-v1/receipts.jsonl",
+      "sha256": "7326f879e7ef73ffd8fe88d982b6eb60581a210769b03599bf150a50831aced0",
+      "bytes": 92986,
+      "role": "receipt-ledger (receiptd receipt-v1)"
+    },
+    {
+      "path": "lab-results/model-claude-sonnet-46-v1/trials.jsonl",
+      "sha256": "1d2b5c87080a436e9097d880482905c3bc513fd5068d75ae70a1c156e50809ae",
+      "bytes": 50006,
+      "role": "trial records (graded outcomes + final state)"
+    }
+  ]
+}
