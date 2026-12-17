@@ -19063,7 +19063,7 @@ function buildMarkdownPrComment(summary, gateResult) {
       "To run against a live endpoint, provide `--endpoint` or configure `auditgpt.config.yaml`.",
       "",
       "---",
-      "*Generated automatically by [AuditGPT.ai](https://auditgpt.ai) CI/CD Defense Gate.*"
+      "*Generated automatically by [AuditGPT.ai](https://www.startd.app/audit) CI/CD Defense Gate.*"
     ].join("\n");
   }
   const status = gateResult.passed ? "\u{1F7E2} **PASSED CI DEFENSE GATE**" : "\u{1F534} **BLOCKED (CI MERGE GATE FAILED)**";
@@ -19095,7 +19095,7 @@ function buildMarkdownPrComment(summary, gateResult) {
       lines.push(`- \u274C ${r}`);
     }
   }
-  lines.push("", "---", "*Generated automatically by [AuditGPT.ai](https://auditgpt.ai) CI/CD Defense Gate.*");
+  lines.push("", "---", "*Generated automatically by [AuditGPT.ai](https://www.startd.app/audit) CI/CD Defense Gate.*");
   return lines.join("\n");
 }
 function getSuiteFocus(suite) {
@@ -19125,7 +19125,7 @@ function buildSarifReport(summary) {
             driver: {
               name: "AuditGPT (Demo Mode - SIMULATED, no tests executed)",
               version: "1.1.0",
-              informationUri: "https://auditgpt.ai",
+              informationUri: "https://www.startd.app/audit",
               rules: []
             }
           },
@@ -19143,7 +19143,7 @@ function buildSarifReport(summary) {
           driver: {
             name: "AuditGPT",
             version: "1.1.0",
-            informationUri: "https://auditgpt.ai",
+            informationUri: "https://www.startd.app/audit",
             rules: summary.results.map((r) => ({
               id: r.id,
               name: r.suite,

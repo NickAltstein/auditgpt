@@ -22,4 +22,4 @@
 - ❌ Loop Resilience Gate Failed: 4 recursive retry / cascade failure(s) detected.
 
 ---
-*Generated automatically by [AuditGPT.ai](https://auditgpt.ai) CI/CD Defense Gate.*
+*Generated automatically by [AuditGPT.ai](https://www.startd.app/audit) CI/CD Defense Gate.*

@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/NickAltstein/auditgpt/issues"
   },
-  "homepage": "https://auditgpt.ai",
+  "homepage": "https://www.startd.app/audit",
   "bin": {
     "auditgpt": "bin/auditgpt.js"
   },
